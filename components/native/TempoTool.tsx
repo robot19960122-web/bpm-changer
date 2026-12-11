@@ -162,7 +162,7 @@ export function TempoTool({ t }: { t: UiStrings }) {
         <label className="ss-field" htmlFor="target-bpm"><span className="ss-field-label">{t.toolTarget}</span><input className="ss-field-control" ref={targetInput} id="target-bpm" data-tool-input="target-bpm" type="number" min="1" max="999" step="any" value={target} disabled={Boolean(stage)} onChange={e => { invalidate(); setTarget(e.target.value); }} /></label>
       </div>}
       {source && !stage && ready && (ratio < .75 || ratio > 1.5) ? <p className="tempo-note">{t.toolRange}</p> : source && !stage && estimated ? <p className="tempo-note">{t.toolEstimate}</p> : null}
-      <PrimaryAction><button type="button" className="ss-primary" data-tool-primary aria-disabled={!ready || Boolean(stage)} aria-busy={Boolean(stage)} onClick={renderTempo}>{stage ? stageLabel : !source ? t.toolNeedFile : !ready ? t.toolNeedBpm : t.toolPreview}</button></PrimaryAction>
+      <PrimaryAction data-tool-primary aria-disabled={!ready || Boolean(stage)} aria-busy={Boolean(stage)} onClick={renderTempo}>{stage ? stageLabel : !source ? t.toolNeedFile : !ready ? t.toolNeedBpm : t.toolPreview}</PrimaryAction>
       {stage && <div className="tempo-work"><div role="status">{stageLabel}</div><progress max={100} value={progress} aria-label={t.toolProgress} /><span>{progress}%</span><button type="button" className="tempo-link" onClick={cancel}>{t.toolCancel}</button></div>}
       {error && !result && <p role="alert" className="tempo-error">{error}</p>}
     </div>} result={result && source ? <div ref={output} data-tool-output data-state="success" className="tempo-result">

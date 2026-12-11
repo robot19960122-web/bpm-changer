@@ -4,10 +4,10 @@ import { uiStringsFor } from '@/lib/ui-strings';
 import type { NativeRouteProps } from './registry';
 import { TempoTool } from './TempoTool';
 
-export default function HomePage({ route, content, config }: NativeRouteProps) {
+export default function HomePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   return <>
-    <SiteHeader currentPath={route.path} config={config} />
+    <SiteHeader config={config} />
     <main id="main-content" tabIndex={-1}>
       <HeroTool title={content.h1} intro={content.heroText}><TempoTool t={t} /></HeroTool>
       {content.sections.map((section) => {

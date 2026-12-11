@@ -3,10 +3,10 @@ import { SiteFooter, SiteHeader } from '@/components/site/SiteChrome';
 import { uiStringsFor } from '@/lib/ui-strings';
 import type { NativeRouteProps } from './registry';
 
-export default function PrivacyPage({ route, content, config }: NativeRouteProps) {
+export default function PrivacyPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   return <>
-    <SiteHeader config={config} currentPath={route.path} />
+    <SiteHeader config={config} />
     <main id="main-content" tabIndex={-1} className="inner-page privacy-page">
       <Section level={1} title={content.h1} lead={content.heroText} band className="inner-title" />
       <div className="policy-layout">
