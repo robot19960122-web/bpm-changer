@@ -1,0 +1,34 @@
+{
+  "title": "BPM Changer Privacy",
+  "description": "Learn what stays on your device when you change audio tempo and how information you send through the contact form is used.",
+  "h1": "Privacy",
+  "heroText": "This is an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "audio-on-your-device",
+      "title": "Audio on your device",
+      "body": "The [online tempo tool](/) uses local processing: it works on your audio in your browser without uploading the file to the site."
+    },
+    {
+      "id": "contact-information",
+      "title": "What you send",
+      "body": "If you use the [contact form](/contact/), the site receives the details you enter so the owner can handle your request. Leave out private recordings and personal details that aren't needed."
+    },
+    {
+      "id": "browser-storage",
+      "title": "Browser storage",
+      "body": "See the [cookie notice](/cookies/) for how to inspect and clear site data in your browser."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy",
+    "url": "https://site.example/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "BPM Changer"
+    }
+  }
+}

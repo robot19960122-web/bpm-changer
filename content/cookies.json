@@ -1,0 +1,30 @@
+{
+  "title": "BPM Changer Cookie Notice",
+  "description": "Learn how to check for cookies and other site data in your browser and clear them for this site.",
+  "h1": "Cookies",
+  "heroText": "This notice explains how to check and manage site data in your browser. This is an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-cookies-are",
+      "title": "Cookies and site data",
+      "body": "Cookies are small pieces of data a site can ask your browser to store. Browsers can also keep other site data, so a cookie list alone may not show everything stored for a site."
+    },
+    {
+      "id": "manage-site-data",
+      "title": "Manage site data",
+      "body": "In your browser's privacy settings, look for cookies or site data, then select the entry for this site to inspect or clear it. Clearing site data does not delete audio you have already downloaded."
+    },
+    {
+      "id": "questions-about-data",
+      "title": "Questions about your data",
+      "body": "See the [privacy notice](/privacy/) for how audio and messages are handled, or use the [contact form](/contact/) to ask about browser storage."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookies",
+    "url": "https://site.example/cookies/"
+  }
+}
