@@ -1,30 +1,25 @@
 {
-  "title": "BPM Changer Cookie Notice",
-  "description": "Learn how to check for cookies and other site data in your browser and clear them for this site.",
-  "h1": "Cookies",
-  "heroText": "This notice explains how to check and manage site data in your browser. This is an independent site run by its owner.",
+  "title": "Cookie Policy — BPM Changer",
+  "description": "Cookie Policy for BPM Changer: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for BPM Changer. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-cookies-are",
-      "title": "Cookies and site data",
-      "body": "Cookies are small pieces of data a site can ask your browser to store. Browsers can also keep other site data, so a cookie list alone may not show everything stored for a site."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "manage-site-data",
-      "title": "Manage site data",
-      "body": "In your browser's privacy settings, look for cookies or site data, then select the entry for this site to inspect or clear it. Clearing site data does not delete audio you have already downloaded."
-    },
-    {
-      "id": "questions-about-data",
-      "title": "Questions about your data",
-      "body": "See the [privacy notice](/privacy/) for how audio and messages are handled, or use the [contact form](/contact/) to ask about browser storage."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookies",
-    "url": "https://site.example/cookies/"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-11"
   }
 }

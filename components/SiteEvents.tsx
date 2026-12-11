@@ -11,7 +11,6 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { pageView, track, trackSeen } from "../lib/shipsite-events";
-import { installShipsiteFunnel } from "../lib/shipsite-funnel";
 import { TOOL_FRAME, toolState, toolStep, type ToolRun, type ToolState } from "../lib/shipsite-steps";
 
 function watch(): void {
@@ -47,7 +46,6 @@ function watch(): void {
     const format = control.getAttribute("data-shipsite-export") || "";
     trackSeen("export", /^[a-z0-9][a-z0-9_.-]{0,19}$/i.test(format) ? { format } : {});
   }, true);
-  try { installShipsiteFunnel((name, props) => track(name, props, { kit: true })); } catch { /* the page keeps working */ }
 }
 
 export function SiteEvents() {

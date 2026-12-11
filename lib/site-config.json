@@ -6,525 +6,288 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "BPM Changer — Free Online Tempo Changer",
-    "description": "Use BPM Changer for free to set a new tempo, hear it in the original key, and save a WAV without uploading your audio.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "BPM Changer",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "c2c46c9d7ed108b3af75944bc00946348aedd0e97e98e4c9bc3fdebe3ed7e3f4",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:754bdb727de6d41b9052181f181d958a524d425fe9d4d775ccdfb6d5b87a14a8",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "About BPM Changer",
-    "description": "See how BPM Changer makes a practice recording, what it leaves out, and who runs the site.",
-    "index": false,
-    "canonical": "/about/",
-    "navLabel": "About",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/about/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "70397d09931261a7fa4492fcf87f80598aa93cb32dc7237dabb07c8a9bef0642",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:a638716cba3ee940b96b307d40310c3b2ac34069b5d249531b8c9634161c2523",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "BPM Changer Privacy",
-    "description": "Learn what stays on your device when you change audio tempo and how information you send through the contact form is used.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "6645d22ef06a856d2bdda161bd61f4bc1db9f4130a50c56d6f410945fcaa87f3",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:68feeabb86f194d199df0f3832b15a7fe04bd86be6c2cb364069cfb5f31682ed",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "BPM Changer Terms of Use",
-    "description": "Read the terms for editing recordings, using exported audio, and checking the result before you rely on it.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms of Use",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "f352a0d823263e6f81f584526213a3db392c7eccb37d6123c6080aa6871b81b5",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:b98b3aba76a0d96af7408a25339277eacc9373ade26cc19d182d787cbfbdc9d2",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "BPM Changer Contact",
-    "description": "Use the contact form to report a tempo or download issue, suggest an improvement, or ask about information you sent.",
-    "index": false,
-    "canonical": "/https://site.example/contact/",
-    "navLabel": "Contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "93d02f1d78d558649715798b3205af5b10186f355dddae9ab78e33bcd1c46fb0",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:b13f635e280e26c823b1fdce8426969ded23f596d75a1c8ba87a70401fa54a6e",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "BPM Changer Cookie Notice",
-    "description": "Learn how to check for cookies and other site data in your browser and clear them for this site.",
-    "index": false,
-    "canonical": "/https://site.example/cookies/",
-    "navLabel": "Cookies",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "db92c989f393c9002b149aefbfc9c3ddc2729e232a5cb8f3da1c992a6686098c",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:eb6fe59775b24eaac4c2c002508f29a54a768fb3037d5defd858410a2cdcd180",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "BPM Changer — Free Online Tempo Changer",
+      "description": "Use BPM Changer for free to set a new tempo, hear it in the original key, and save a WAV without uploading your audio.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "BPM Changer",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "c2c46c9d7ed108b3af75944bc00946348aedd0e97e98e4c9bc3fdebe3ed7e3f4",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:754bdb727de6d41b9052181f181d958a524d425fe9d4d775ccdfb6d5b87a14a8",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About BPM Changer",
+      "description": "See how BPM Changer makes a practice recording, what it leaves out, and who runs the site.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "70397d09931261a7fa4492fcf87f80598aa93cb32dc7237dabb07c8a9bef0642",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:a638716cba3ee940b96b307d40310c3b2ac34069b5d249531b8c9634161c2523",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "BPM Changer Privacy",
+      "description": "Learn what stays on your device when you change audio tempo and how information you send through the contact form is used.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6645d22ef06a856d2bdda161bd61f4bc1db9f4130a50c56d6f410945fcaa87f3",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:68feeabb86f194d199df0f3832b15a7fe04bd86be6c2cb364069cfb5f31682ed",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "BPM Changer Terms of Use",
+      "description": "Read the terms for editing recordings, using exported audio, and checking the result before you rely on it.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Use",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f352a0d823263e6f81f584526213a3db392c7eccb37d6123c6080aa6871b81b5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b98b3aba76a0d96af7408a25339277eacc9373ade26cc19d182d787cbfbdc9d2",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "BPM Changer Contact",
+      "description": "Use the contact form to report a tempo or download issue, suggest an improvement, or ask about information you sent.",
+      "index": false,
+      "canonical": "/https://site.example/contact/",
+      "navLabel": "Contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "93d02f1d78d558649715798b3205af5b10186f355dddae9ab78e33bcd1c46fb0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:b13f635e280e26c823b1fdce8426969ded23f596d75a1c8ba87a70401fa54a6e",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "BPM Changer Cookie Notice",
+      "description": "Learn how to check for cookies and other site data in your browser and clear them for this site.",
+      "index": false,
+      "canonical": "/https://site.example/cookies/",
+      "navLabel": "Cookies",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "db92c989f393c9002b149aefbfc9c3ddc2729e232a5cb8f3da1c992a6686098c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:eb6fe59775b24eaac4c2c002508f29a54a768fb3037d5defd858410a2cdcd180",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    }
+  ],
   "nav": [
-  {
-    "label": "BPM Changer",
-    "href": "/"
-  }
-],
+    {
+      "label": "BPM Changer",
+      "href": "/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#e7f2f5",
-  "surface": "#c6e5ec",
-  "text": "#102b38",
-  "accent": "#00516a",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [
-    "tool",
-    "workflow",
-    "formats-and-limits",
-    "pace-examples",
-    "practice-notes",
-    "site-details",
-    "start"
-  ],
-  "density": "comfortable",
-  "motion": "responsive",
-  "motionMotifs": [
-    "",
-    ""
-  ],
-  "typeScale": 1.3,
-  "headingWeight": 650,
-  "headingCase": "none",
-  "contentMeasure": 80,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#e7f2f5",
     "surface": "#c6e5ec",
     "text": "#102b38",
     "accent": "#00516a",
-    "secondary": "#f5fafc",
-    "gradient": {
-      "angle": 180,
-      "from": "#cbdfe4",
-      "to": "#a2c2cb"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "tool",
+      "workflow",
+      "formats-and-limits",
+      "pace-examples",
+      "practice-notes",
+      "site-details",
+      "start"
+    ],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [
+      "",
+      ""
+    ],
+    "typeScale": 1.3,
+    "headingWeight": 650,
+    "headingCase": "none",
+    "contentMeasure": 80,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#e7f2f5",
+      "surface": "#c6e5ec",
+      "text": "#102b38",
+      "accent": "#00516a",
+      "secondary": "#f5fafc",
+      "gradient": {
+        "angle": 180,
+        "from": "#cbdfe4",
+        "to": "#a2c2cb"
+      },
+      "font": "'Source Sans 3', sans-serif",
+      "headingFont": "Saira, sans-serif"
     },
-    "font": "'Source Sans 3', sans-serif",
-    "headingFont": "Saira, sans-serif"
-  },
-  "variantDefaults": {
-    "primary": "",
-    "secondary": "",
-    "upload": "",
-    "input": "Text input: 2px blue edge on cold white; hover cyan, active",
-    "select": "Select dropdown: only where needed elsewhere, 2px blue edge,",
-    "slider": "Slider: no speed slider in this product; if transport seekin",
-    "closing": "",
-    "tool": "",
-    "disabled": "Not-ready disabled button: keep shape and position, pale blu",
-    "progress": "",
-    "result": "",
-    "header": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1.05,
-      "section": 1.04
+    "variantDefaults": {
+      "primary": "",
+      "secondary": "",
+      "upload": "",
+      "input": "Text input: 2px blue edge on cold white; hover cyan, active",
+      "select": "Select dropdown: only where needed elsewhere, 2px blue edge,",
+      "slider": "Slider: no speed slider in this product; if transport seekin",
+      "closing": "",
+      "tool": "",
+      "disabled": "Not-ready disabled button: keep shape and position, pale blu",
+      "progress": "",
+      "result": "",
+      "header": ""
     },
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 0.7,
-      "ease": "ease-out"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Tempo, not tuning",
-    "lede": "Set a practice tempo, hear it in the original key, and save the take you heard."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1.05,
+        "section": 1.04
       },
-      {
-        "type": "stack",
-        "variant": "同一任务台，标题接文件框，再下接原理",
-        "children": [
-          {
-            "type": "hero"
-          },
-          {
-            "type": "tool",
-            "variant": "文件位原地转为原拍与目标拍工作区，内嵌实时阶段和共用播放区",
-            "capability": "tempo-change"
-          },
-          {
-            "type": "group",
-            "source": "tool",
-            "children": [
-              {
-                "type": "prose",
-                "source": "tool"
-              },
-              {
-                "type": "table",
-                "source": "tool",
-                "mobilePresentation": "cards"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "steps",
-        "source": "workflow"
-      },
-      {
-        "type": "prose",
-        "source": "formats-and-limits"
-      },
-      {
-        "type": "group",
-        "source": "pace-examples",
-        "children": [
-          {
-            "type": "prose",
-            "source": "pace-examples"
-          },
-          {
-            "type": "media",
-            "source": "pace-examples"
-          }
-        ]
-      },
-      {
-        "type": "stack",
-        "children": [
-          {
-            "type": "prose",
-            "source": "practice-notes"
-          },
-          {
-            "type": "prose",
-            "source": "site-details"
-          },
-          {
-            "type": "actions",
-            "source": "start"
-          }
-        ]
-      },
-      {
-        "type": "footer"
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 0.7,
+        "ease": "ease-out"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/about/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "group",
-          "children": [
-            {
-              "type": "prose",
-              "source": "method"
-            },
-            {
-              "type": "prose",
-              "source": "scope"
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "source": "ownership"
-        },
-        {
-          "type": "prose",
-          "source": "policies"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Tempo, not tuning",
+      "lede": "Set a practice tempo, hear it in the original key, and save the take you heard."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "group",
-          "variant": "平台真实联系表单，回信地址与留言必填，提交后显示实际送达状态",
-          "children": [
-            {
-              "type": "actions",
-              "variant": "平台联系表单挂载入口 form[data-shipsite-contact]，不是外链"
-            },
-            {
-              "type": "prose",
-              "source": "report-an-issue"
-            },
-            {
-              "type": "prose",
-              "source": "suggest-an-improvement"
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "source": "ask-about-your-data"
-        },
-        {
-          "type": "prose",
-          "source": "support-scope"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "audio-on-your-device"
-        },
-        {
-          "type": "prose",
-          "source": "contact-information"
-        },
-        {
-          "type": "prose",
-          "source": "browser-storage"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "audio-rights"
-        },
-        {
-          "type": "prose",
-          "source": "checking-your-result"
-        },
-        {
-          "type": "prose",
-          "source": "privacy-and-questions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "what-cookies-are"
-        },
-        {
-          "type": "prose",
-          "source": "manage-site-data"
-        },
-        {
-          "type": "prose",
-          "source": "questions-about-data"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -604,195 +367,454 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "method"
+              },
+              {
+                "type": "prose",
+                "source": "scope"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "ownership"
+          },
+          {
+            "type": "prose",
+            "source": "policies"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "group",
+            "variant": "平台真实联系表单，回信地址与留言必填，提交后显示实际送达状态",
+            "children": [
+              {
+                "type": "actions",
+                "variant": "平台联系表单挂载入口 form[data-shipsite-contact]，不是外链"
+              },
+              {
+                "type": "prose",
+                "source": "report-an-issue"
+              },
+              {
+                "type": "prose",
+                "source": "suggest-an-improvement"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "ask-about-your-data"
+          },
+          {
+            "type": "prose",
+            "source": "support-scope"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "audio-on-your-device"
+          },
+          {
+            "type": "prose",
+            "source": "contact-information"
+          },
+          {
+            "type": "prose",
+            "source": "browser-storage"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "audio-rights"
+          },
+          {
+            "type": "prose",
+            "source": "checking-your-result"
+          },
+          {
+            "type": "prose",
+            "source": "privacy-and-questions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "what-cookies-are"
+          },
+          {
+            "type": "prose",
+            "source": "manage-site-data"
+          },
+          {
+            "type": "prose",
+            "source": "questions-about-data"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "variant": "同一任务台，标题接文件框，再下接原理",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "tool",
+                "variant": "文件位原地转为原拍与目标拍工作区，内嵌实时阶段和共用播放区",
+                "capability": "tempo-change"
+              },
+              {
+                "type": "group",
+                "source": "tool",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "tool"
+                  },
+                  {
+                    "type": "table",
+                    "source": "tool",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "source": "workflow"
+          },
+          {
+            "type": "prose",
+            "source": "formats-and-limits"
+          },
+          {
+            "type": "group",
+            "source": "pace-examples",
+            "children": [
+              {
+                "type": "prose",
+                "source": "pace-examples"
+              },
+              {
+                "type": "media",
+                "source": "pace-examples"
+              }
+            ]
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "practice-notes"
+              },
+              {
+                "type": "prose",
+                "source": "site-details"
+              },
+              {
+                "type": "actions",
+                "source": "start"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "tempo-change",
-    "title": "BPM Changer",
-    "jtbd": "Open an MP3 or PCM WAV file, estimate its editable original BPM, and use a target BPM to preview and download a pitch-preserved PCM WAV on the visitor's device.",
-    "inputs": [
-      {
-        "id": "audio",
-        "kind": "file",
-        "label": "Choose audio file",
-        "required": true,
-        "typical": {
-          "kind": "song",
-          "profile": "A 3–5 minute stereo practice recording, typically 4–10 MB MP3 or 30–55 MB PCM WAV."
-        }
-      },
-      {
-        "id": "original-bpm",
-        "kind": "number",
-        "label": "Original BPM",
-        "required": true
-      },
-      {
-        "id": "target-bpm",
-        "kind": "number",
-        "label": "Target BPM",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "Adjusted audio",
-      "description": "Preview ready; shared Original / Adjusted player, target BPM, output duration and Download PCM WAV. The worker stretches by target divided by original with zero pitch shift and encodes that exact prev"
-    },
-    "acceptance": [
-      {
-        "id": "slower-wav",
-        "given": {
-          "original-bpm": "120",
-          "target-bpm": "96"
+    {
+      "id": "tempo-change",
+      "title": "BPM Changer",
+      "jtbd": "Open an MP3 or PCM WAV file, estimate its editable original BPM, and use a target BPM to preview and download a pitch-preserved PCM WAV on the visitor's device.",
+      "inputs": [
+        {
+          "id": "audio",
+          "kind": "file",
+          "label": "Choose audio file",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "A 3–5 minute stereo practice recording, typically 4–10 MB MP3 or 30–55 MB PCM WAV."
+          }
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "96 BPM"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
+        {
+          "id": "original-bpm",
+          "kind": "number",
+          "label": "Original BPM",
+          "required": true
+        },
+        {
+          "id": "target-bpm",
+          "kind": "number",
+          "label": "Target BPM",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Adjusted audio",
+        "description": "Preview ready; shared Original / Adjusted player, target BPM, output duration and Download PCM WAV. The worker stretches by target divided by original with zero pitch shift and encodes that exact prev"
+      },
+      "acceptance": [
+        {
+          "id": "slower-wav",
+          "given": {
+            "original-bpm": "120",
+            "target-bpm": "96"
           },
-          {
-            "do": "wait-for",
-            "target": "[data-tool-output]",
-            "attr": "data-state",
-            "value": "success",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-tool-output]",
-            "contains": "0:05"
-          },
-          {
-            "do": "click",
-            "target": "Play"
-          },
-          {
-            "do": "expect-audio"
-          },
-          {
-            "do": "click",
-            "target": "Pause"
-          },
-          {
-            "do": "download",
-            "target": "Download PCM WAV",
-            "type": "wav",
-            "minSeconds": 4.9
-          }
-        ],
-        "files": {
-          "audio": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "96 BPM"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool-output]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "0:05"
+            },
+            {
+              "do": "click",
+              "target": "Play"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "click",
+              "target": "Pause"
+            },
+            {
+              "do": "download",
+              "target": "Download PCM WAV",
+              "type": "wav",
+              "minSeconds": 4.9
+            }
+          ],
+          "files": {
+            "audio": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
           }
         }
-      }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "浏览器解码；本域静态工作线程加载 Signalsmith Stretch 的 WebAssembly 封装，录音不出站，临时下载地址安全回收。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Open an MP3 or PCM WAV file, estimate its editable original BPM, and use a target BPM to preview and download a pitch-preserved PCM WAV on the visitor's device."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "浏览器解码；本域静态工作线程加载 Signalsmith Stretch 的 WebAssembly 封装，录音不出站，临时下载地址安全回收。"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Open an MP3 or PCM WAV file, estimate its editable original BPM, and use a target BPM to preview and download a pitch-preserved PCM WAV on the visitor's device."],"requiresAuth":false,"requiresBilling":false},
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
   "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "df96190243a95d360e7286682f9339e22c3a5ef394de6ca65b29dd4c733fd471",
   "assetPlan": [
-  {
-    "path": "/images/entities/audioalter-tempo.svg",
-    "subject": "Audioalter",
-    "purpose": "",
-    "alt": "Audioalter",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "audioalter-tempo",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/audacity-change-tempo.svg",
-    "subject": "Audacity",
-    "purpose": "",
-    "alt": "Audacity",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "audacity-change-tempo",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/audioalter-tempo.svg",
+      "subject": "Audioalter",
+      "purpose": "",
+      "alt": "Audioalter",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "audioalter-tempo",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/audacity-change-tempo.svg",
+      "subject": "Audacity",
+      "purpose": "",
+      "alt": "Audacity",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "audacity-change-tempo",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#E7F2F5;--surface:#C6E5EC;--surface-alt:#F5FAFC;--text:#102B38;--accent:#00516A;--on-accent:#FFFFFF;--line:#526B76;--radius:10px}body{background:var(--background);color:var(--text);font-family:'Source Sans 3',sans-serif;line-height:1.55}h1,h2,h3{font-family:Saira,sans-serif;font-weight:650;text-wrap:balance}p{text-wrap:pretty}a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#00354A}.ss-tool{background:var(--surface);border-radius:var(--radius)}.ss-drop{background:var(--surface-alt);border:2px dashed var(--line);border-radius:8px}.ss-drop:hover,.ss-drop.is-dragover{background:#D9EDF1;border-color:var(--accent)}.ss-drop.is-dragover{border-style:solid}.ss-primary{background:var(--accent);color:var(--on-accent);border:2px solid transparent;border-radius:8px}.ss-primary:hover{background:#004258}.ss-primary:active{background:#00354A}.ss-primary:disabled,.ss-primary[aria-disabled=true]{background:#91BBC7;color:var(--text)}.ss-secondary,.ss-drop button,input,textarea,select{background:var(--surface-alt);color:var(--text);border:2px solid var(--line);border-radius:8px}.ss-secondary:hover,.ss-drop button:hover,input:hover,textarea:hover,select:hover{background:#D9EDF1}.ss-secondary:active,.ss-drop button:active,input:active{background:#BADDE7}.ss-secondary[aria-pressed=true]{background:#BADDE7;border-color:var(--accent)}.ss-secondary[aria-pressed=true]:hover{background:#A6CEDB}.ss-secondary[aria-pressed=true]:active{background:#8CBBCB}.ss-secondary:disabled,.ss-drop button:disabled,input:disabled,textarea:disabled,select:disabled{background:#D4E2E7;color:#526B76}input[type=number]{appearance:textfield;font-variant-numeric:tabular-nums}input::-webkit-inner-spin-button{appearance:none}:focus-visible{outline:3px solid #00354A;outline-offset:3px}[role=progressbar]{background:#F5FAFC;border:2px solid var(--line);border-radius:8px}[role=progressbar] [data-progress-fill]{background:var(--accent);border-radius:4px}[data-tool-output]{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}:is([data-state=result-paused],[data-state=result-playing]) [data-tool-output][data-fresh-result]{animation:result-in 150ms ease-out both}@keyframes result-in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){:is([data-state=result-paused],[data-state=result-playing]) [data-tool-output][data-fresh-result]{animation:none}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "tempo-change"
+    "executableCapabilityIds": [
+      "tempo-change"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Saira:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Saira:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tool",
-    "links": [
-      {
-        "label": "BPM Changer",
-        "href": "/"
-      },
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Policies",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of Use",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      }
-    ]
-  }
-],
+    {
+      "title": "Tool",
+      "links": [
+        {
+          "label": "BPM Changer",
+          "href": "/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
   "footerNote": "BPM Changer is not affiliated with the tools it references."
 }
