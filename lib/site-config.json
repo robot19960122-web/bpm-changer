@@ -720,7 +720,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -816,5 +815,8 @@
       ]
     }
   ],
-  "footerNote": "BPM Changer is not affiliated with the tools it references."
+  "footerNote": "BPM Changer is not affiliated with the tools it references.",
+  "analyticsTags": {
+    "clarity": "zrt0fe0372"
+  }
 }

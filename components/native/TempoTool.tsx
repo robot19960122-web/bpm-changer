@@ -21,6 +21,7 @@ export function TempoTool({ t }: { t: UiStrings }) {
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
   const [estimated, setEstimated] = useState(false);
+  const bpmEdited = useRef({ original: false, target: false });
   const picker = useRef<HTMLInputElement>(null);
   const originalInput = useRef<HTMLInputElement>(null);
   const targetInput = useRef<HTMLInputElement>(null);
@@ -44,10 +45,16 @@ export function TempoTool({ t }: { t: UiStrings }) {
     URL.revokeObjectURL(urls.current.result); urls.current.result = '';
     setResult(undefined); setPlaying(false); setPosition(0); setCompare(false); setError('');
   }
-  async function load(file: File) {
+  function clearPreviousTempos() {
+    if (!source) return;
+    bpmEdited.current = { original: false, target: false };
+    setOriginal(''); setTarget(''); setEstimated(false);
+  }
+  async function load(file: File, replacing = Boolean(source)) {
+    if (replacing) clearPreviousTempos();
     cancel(); invalidate();
     URL.revokeObjectURL(urls.current.source); urls.current.source = '';
-    setSource(undefined); setEstimated(false); setOriginal(''); setTarget('');
+    setSource(undefined);
     const token = generation.current;
     setStage('read'); setProgress(5);
     let context: AudioContext | undefined;
@@ -77,7 +84,10 @@ export function TempoTool({ t }: { t: UiStrings }) {
       const finish = (bpm?: number) => {
         if (token !== generation.current) return;
         analyzer.terminate(); worker.current = null;
-        if (bpm) { setOriginal(String(bpm)); setTarget(String(bpm)); setEstimated(true); }
+        if (bpm) {
+          if (!bpmEdited.current.original) { setOriginal(String(bpm)); setEstimated(true); }
+          if (!bpmEdited.current.target) setTarget(String(bpm));
+        }
         setStage(undefined);
       };
       analyzer.onmessage = ({data}) => finish(data.bpm);
@@ -90,13 +100,14 @@ export function TempoTool({ t }: { t: UiStrings }) {
   async function loadExample() {
     cancel(); invalidate();
     const token = generation.current;
+    clearPreviousTempos();
     setStage('sample'); setProgress(0);
     try {
       const response = await fetch('/audio/carefree-excerpt.wav');
       if (!response.ok) throw new Error();
       const bytes = await response.blob();
       if (token !== generation.current) return;
-      await load(new File([bytes], 'Carefree.wav', { type: 'audio/wav' }));
+      await load(new File([bytes], 'Carefree.wav', { type: 'audio/wav' }), false);
     } catch {
       if (token !== generation.current) return;
       setStage(undefined); setError(t.toolExampleError);
@@ -157,10 +168,10 @@ export function TempoTool({ t }: { t: UiStrings }) {
         <button type="button" className={source ? 'tempo-link' : 'tempo-secondary'} onClick={() => picker.current?.click()}>{pickerLabel}</button>
         {!source && <p>{t.toolHint}</p>}
       </div>
-      {source && <div className="ss-fields tempo-fields">
-        <label className="ss-field" htmlFor="original-bpm"><span className="ss-field-label">{t.toolOriginal}</span><input className="ss-field-control" ref={originalInput} id="original-bpm" data-tool-input="original-bpm" type="number" min="1" max="999" step="any" value={original} disabled={Boolean(stage)} onChange={e => { invalidate(); setEstimated(false); setOriginal(e.target.value); }} /></label>
-        <label className="ss-field" htmlFor="target-bpm"><span className="ss-field-label">{t.toolTarget}</span><input className="ss-field-control" ref={targetInput} id="target-bpm" data-tool-input="target-bpm" type="number" min="1" max="999" step="any" value={target} disabled={Boolean(stage)} onChange={e => { invalidate(); setTarget(e.target.value); }} /></label>
-      </div>}
+      <div className="ss-fields tempo-fields">
+        <label className="ss-field" htmlFor="original-bpm"><span className="ss-field-label">{t.toolOriginal}</span><input className="ss-field-control" ref={originalInput} id="original-bpm" data-tool-input="original-bpm" type="number" min="1" max="999" step="any" value={original} disabled={stage === 'stretch' || stage === 'write'} onChange={e => { bpmEdited.current.original = true; invalidate(); setEstimated(false); setOriginal(e.target.value); }} /></label>
+        <label className="ss-field" htmlFor="target-bpm"><span className="ss-field-label">{t.toolTarget}</span><input className="ss-field-control" ref={targetInput} id="target-bpm" data-tool-input="target-bpm" type="number" min="1" max="999" step="any" value={target} disabled={stage === 'stretch' || stage === 'write'} onChange={e => { bpmEdited.current.target = true; invalidate(); setTarget(e.target.value); }} /></label>
+      </div>
       {source && !stage && ready && (ratio < .75 || ratio > 1.5) ? <p className="tempo-note">{t.toolRange}</p> : source && !stage && estimated ? <p className="tempo-note">{t.toolEstimate}</p> : null}
       <PrimaryAction data-tool-primary aria-disabled={!ready || Boolean(stage)} aria-busy={Boolean(stage)} onClick={renderTempo}>{stage ? stageLabel : !source ? t.toolNeedFile : !ready ? t.toolNeedBpm : t.toolPreview}</PrimaryAction>
       {stage && <div className="tempo-work"><div role="status">{stageLabel}</div><progress max={100} value={progress} aria-label={t.toolProgress} /><span>{progress}%</span><button type="button" className="tempo-link" onClick={cancel}>{t.toolCancel}</button></div>}
