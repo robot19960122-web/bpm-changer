@@ -59,7 +59,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-64739c25-c38-bpm-changer.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://bpmchanger.com"
 SHIPSITE_ENVIRONMENT = "production"
 
 # Local Wrangler development uses an isolated local copy of this database.
@@ -92,3 +92,18 @@ database_id = "b90aaaf7-e786-4380-8831-ed245bb36cf0"
 name = "CONTACT_RATE_LIMITER"
 namespace_id = "10222"
 simple = { limit = 5, period = 60 }
+
+[[ratelimits]]
+name = "EVENT_RATE_LIMITER"
+namespace_id = "10223"
+simple = { limit = 60, period = 60 }
+
+[[env.preview.ratelimits]]
+name = "EVENT_RATE_LIMITER"
+namespace_id = "10223"
+simple = { limit = 60, period = 60 }
+
+[[env.production.ratelimits]]
+name = "EVENT_RATE_LIMITER"
+namespace_id = "10224"
+simple = { limit = 60, period = 60 }

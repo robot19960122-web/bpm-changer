@@ -1,3 +1,4 @@
+import { handleEvents } from "./backend/events.mjs";
 import { handleContact } from "./backend/contact.mjs";
 
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
@@ -162,8 +163,21 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
-    const pathname = new URL(request.url).pathname;
-    const response = pathname === "/api/_site/contact" ? await handleContact(request, env) : await env.ASSETS.fetch(request);
+    const url = new URL(request.url);
+    // Only a custom HTTPS origin can replace the production workers.dev URL.
+    if (env.SHIPSITE_ENVIRONMENT === "production" && url.hostname.endsWith(".workers.dev")) {
+      const canonical = URL.parse(env.NEXT_PUBLIC_SITE_URL ?? "");
+      if (canonical?.protocol === "https:" && !canonical.hostname.endsWith(".workers.dev") && !canonical.hostname.endsWith(".shipsite-preview.dev")) {
+        const destination = new URL(canonical.origin);
+        destination.pathname = url.pathname;
+        destination.search = url.search;
+        return Response.redirect(destination, httpsRedirectStatus(request.method));
+      }
+    }
+    const pathname = url.pathname;
+    const response = pathname === "/api/_site/contact" ? await handleContact(request, env)
+      : pathname === "/api/_site/events" ? await handleEvents(request, env)
+      : await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
