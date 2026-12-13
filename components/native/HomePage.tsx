@@ -1,0 +1,26 @@
+import { Closing, Faq, HeroTool, inline, Section } from '@/components/Layout';
+import { SiteFooter, SiteHeader } from '@/components/site/SiteChrome';
+import { uiStringsFor } from '@/lib/ui-strings';
+import type { NativeRouteProps } from './registry';
+import { TempoTool } from './TempoTool';
+
+export default function HomePage({ content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language);
+  return <>
+    <SiteHeader config={config} />
+    <main id="main-content" tabIndex={-1}>
+      <HeroTool title={content.h1} intro={content.heroText}><TempoTool t={t} /></HeroTool>
+      {content.sections.map((section) => {
+        if (section.id === 'start') return <Closing key={section.id} id={section.id} title={section.title} action={<a className="ss-button" href="#tool">{t.homeReturn}</a>} />;
+        const entries = section.steps ?? section.items;
+        const table = section.table;
+        return <Section key={section.id} id={section.id === 'tool' ? 'tempo-guide' : section.id} title={section.title} lead={section.body} band={section.id === 'pace-examples'}>
+          {entries && (section.steps ? <ol className="home-notes">{entries.map((entry) => <li key={entry.title}><h3>{entry.title}</h3><p>{inline(entry.body)}</p></li>)}</ol> : <div className="home-notes">{entries.map((entry) => <div key={entry.title}><h3>{entry.title}</h3><p>{inline(entry.body)}</p></div>)}</div>)}
+          {table && <div className="comparison-table"><table><caption>{table.caption}</caption><thead><tr>{table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead><tbody>{table.rows.map((row, index) => <tr key={index}>{row.cells.map((cell, column) => <td key={column}>{column === 0 && row.sourceUrl ? <a href={row.sourceUrl}>{cell}</a> : cell}</td>)}</tr>)}</tbody></table>{table.lastCheckedAt && <p>{t.homeChecked} <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time></p>}</div>}
+          {section.id === 'site-details' && content.faq?.length ? <Faq items={content.faq} /> : null}
+        </Section>;
+      })}
+    </main>
+    <SiteFooter config={config} />
+  </>;
+}
