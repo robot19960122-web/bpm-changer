@@ -820,6 +820,8 @@
   "analyticsTags": {
     "ga4": "G-SN7432CV71",
     "clarity": "zrt0fe0372",
+    "cloudflare": "7fc54966a1144fcabc0928a4a3ad6a32",
+    "gtm": "GTM-T7BZTGCG",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "bpmchanger.com"
