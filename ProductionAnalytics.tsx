@@ -2,13 +2,7 @@
 
 import { useEffect } from "react";
 
-type AnalyticsTags = {
-  ga4?: string;
-  clarity?: string;
-  gtm?: string;
-  cloudflare?: string;
-  plausible?: { src: string; domain: string };
-};
+import type { AnalyticsTags, SiteConfig } from "./lib/site-config";
 
 type Clarity = ((...args: unknown[]) => void) & { q?: IArguments[] };
 
@@ -21,8 +15,8 @@ type AnalyticsWindow = Window & {
 export function ProductionAnalytics({
   siteConfig,
 }: {
-  siteConfig: { analyticsTags?: AnalyticsTags };
-}) {
+  siteConfig: Pick<SiteConfig, "analyticsTags">;
+}): null {
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
 
@@ -56,9 +50,9 @@ export function ProductionAnalytics({
 
     if (ga4) {
       appendTag("ga4", `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4)}`, () => {
-        analyticsWindow.dataLayer = analyticsWindow.dataLayer || [];
-        const gtag = (analyticsWindow.gtag = function (..._args: unknown[]) {
-          analyticsWindow.dataLayer!.push(arguments);
+        const dataLayer = (analyticsWindow.dataLayer ||= []);
+        const gtag = (analyticsWindow.gtag ||= function (..._args: unknown[]) {
+          dataLayer.push(arguments);
         });
         gtag("js", new Date());
         gtag("config", ga4);
@@ -87,9 +81,10 @@ export function ProductionAnalytics({
       });
     }
 
-    if (plausible?.src && plausible.domain) {
-      appendTag("plausible", plausible.src, (script) => {
-        script.setAttribute("data-domain", plausible.domain);
+    const { src, domain } = plausible ?? {};
+    if (src && domain) {
+      appendTag("plausible", src, (script) => {
+        script.setAttribute("data-domain", domain);
       });
     }
   }, [siteConfig]);
