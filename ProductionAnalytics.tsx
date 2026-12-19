@@ -57,7 +57,7 @@ export function ProductionAnalytics({
     if (ga4) {
       appendTag("ga4", `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4)}`, () => {
         analyticsWindow.dataLayer = analyticsWindow.dataLayer || [];
-        const gtag = (analyticsWindow.gtag = function () {
+        const gtag = (analyticsWindow.gtag = function (..._args: unknown[]) {
           analyticsWindow.dataLayer!.push(arguments);
         });
         gtag("js", new Date());

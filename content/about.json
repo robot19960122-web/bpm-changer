@@ -1,0 +1,53 @@
+{
+  "title": "About BPM Changer",
+  "description": "See how BPM Changer makes a practice recording, what it leaves out, and who runs the site.",
+  "h1": "About BPM Changer",
+  "heroText": "BPM Changer is for musicians who want to practise with a recording at their own pace.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "method",
+      "title": "How a recording changes",
+      "body": "Your browser reads an MP3 or PCM WAV, estimates the beat, and stretches or compresses the audio in time to preserve pitch. It turns the result into a PCM WAV on your device.",
+      "items": [
+        {
+          "title": "When a device struggles",
+          "body": "Your browser needs to hold decoded audio in memory. A recording that opens on a laptop may be too long for a phone with less available memory."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "What it leaves out",
+      "body": "The [tempo tool](/) works on one recording at a time. It doesn’t separate instruments or turn a performance into a score."
+    },
+    {
+      "id": "ownership",
+      "title": "Who runs this site",
+      "body": "This is an independent site run by its owner and is not affiliated with the brands it names. For questions about a result, use the [contact form](/contact/) and include your device, browser, file format, and what you expected to hear."
+    },
+    {
+      "id": "policies",
+      "title": "Your data and recordings",
+      "body": "The [privacy policy](/privacy/) and [cookie notice](/cookies/) explain what the site handles. The [terms of use](/terms/) explain which recordings you can work with."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "About BPM Changer",
+        "url": "https://site.example/about/",
+        "author": {
+          "@type": "Organization",
+          "name": "BPM Changer"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "BPM Changer"
+        }
+      }
+    ]
+  }
+}
