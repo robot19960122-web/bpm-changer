@@ -32,34 +32,44 @@ export const SANCTIONED_SCRIPT_URL_PREFIXES = Object.freeze([
   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
 ]);
 
-// Host-level widening for the CSP script-src allowlist only. The QA gate
-// stays strict (exact prefixes above); CSP runs in report-only observation
-// where a false block would cost analytics/ads revenue, so the analytics and
-// advertising families are allowed wholesale: gtag chains into
-// google-analytics.com, and AdSense fans out across the googlesyndication /
-// doubleclick / adtrafficquality domain families at Google's discretion.
-// When in doubt a host goes ON this list — data reporting must never be
-// impaired by CSP.
-export const CSP_EXTRA_SCRIPT_HOSTS = Object.freeze([
-  "https://*.google-analytics.com",
+// Analytics loaders and their script dependencies, shared by the manifest
+// and the Worker's production policy. Reporting endpoints are not script hosts.
+export const MEASUREMENT_SCRIPT_HOSTS = Object.freeze([
+  "https://www.googletagmanager.com",
   "https://www.google-analytics.com",
-  "https://*.googletagmanager.com",
+  "https://www.clarity.ms",
+  "https://scripts.clarity.ms",
+  "https://static.cloudflareinsights.com",
+  "https://plausible.io",
+]);
+
+// Preserve existing ad script permissions. The QA gate still uses exact URL prefixes.
+export const CSP_EXTRA_SCRIPT_HOSTS = Object.freeze([
+  ...MEASUREMENT_SCRIPT_HOSTS,
   "https://*.googlesyndication.com",
   "https://*.doubleclick.net",
   "https://www.googleadservices.com",
   "https://adservice.google.com",
   "https://*.adtrafficquality.google",
   "https://fundingchoicesmessages.google.com",
-  "https://*.clarity.ms",
-  // Cloudflare Web Analytics' beacon (the owner's analyticsTags.cloudflare).
-  "https://static.cloudflareinsights.com",
 ]);
+
+export function plausibleOriginFor(siteConfig) {
+  const src = siteConfig?.analyticsTags?.plausible?.src;
+  if (typeof src !== "string" || !src) return null;
+  try {
+    const url = new URL(src);
+    return url.protocol === "https:" ? url.origin : null;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * The script-src host allowlist for one generated site: the origins of every
- * sanctioned URL prefix, the wide analytics/ads family, plus the origin of
- * any owner-configured rotating-domain ad zone loader (Adsterra/Monetag)
- * found in the site config. Deterministic (sorted, deduplicated) so the
+ * sanctioned URL prefix, the explicit analytics and existing ad script hosts,
+ * plus any configured Plausible or ad loader origin. Deterministic (sorted,
+ * deduplicated) so the
  * emitted csp.json is byte-stable across rebuilds of the same inputs.
  * @param {{ ads?: { scriptUrl?: string } | null, analyticsTags?: { plausible?: { src?: string } | null } | null } | null | undefined} siteConfig
  * @returns {string[]}
@@ -73,16 +83,8 @@ export function cspScriptSrcHosts(siteConfig) {
       // A malformed prefix must never break manifest generation.
     }
   }
-  // The platform's self-hosted Plausible the build points the site at.
-  const plausibleSrc = siteConfig?.analyticsTags?.plausible?.src;
-  if (typeof plausibleSrc === "string" && plausibleSrc) {
-    try {
-      const origin = new URL(plausibleSrc).origin;
-      if (origin.startsWith("https://")) hosts.add(origin);
-    } catch {
-      // An unparseable address simply contributes no host.
-    }
-  }
+  const plausibleOrigin = plausibleOriginFor(siteConfig);
+  if (plausibleOrigin) hosts.add(plausibleOrigin);
   const zoneScriptUrl = siteConfig?.ads?.scriptUrl;
   if (typeof zoneScriptUrl === "string" && zoneScriptUrl) {
     try {

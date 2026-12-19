@@ -1,20 +1,10 @@
 import { handleEvents } from "./backend/events.mjs";
 import { handleContact } from "./backend/contact.mjs";
 
-// CSP script-src (CSP_SCRIPT_SRC wrangler var):
-//   unset / anything else -> no script-src of either kind (the default). The
-//                            enforced header still carries base-uri,
-//                            object-src, frame-src, frame-ancestors and
-//                            form-action on every response.
-//   "enforce"             -> script-src joins the enforced header, by an
-//                            explicit per-site decision.
-// The default used to be Content-Security-Policy-Report-Only with no report
-// endpoint: it enforced nothing, reported nowhere, and every browser logged a
-// console error about it on every page, which the QA tester reported as the
-// site's defect (Mashup Creator run_0a7bd2d5-2e9-infra-qa, 2026-11-14).
-// Enforcing by default is not safe yet: the sites' ad and analytics tags load
-// scripts the allowlist cannot foresee, and a blocked script is a broken tool
-// or lost revenue that nothing on the page reports.
+import { MEASUREMENT_SCRIPT_HOSTS } from "./scripts/csp-script-hosts.mjs";
+
+// CSP_SCRIPT_SRC defaults to enforce in production only. The baseline
+// security directives apply regardless of the script-src setting.
 // The enforce allowlist comes from dist/__shipsite/csp.json (written by the
 // postbuild generate-csp-manifest.mjs): per-route sha256 hashes for inline
 // scripts plus the sanctioned external script hosts, with 'wasm-unsafe-eval'
@@ -24,36 +14,39 @@ import { handleContact } from "./backend/contact.mjs";
 // observable.
 const cspManifestCache = new WeakMap();
 
-// The site's analytics report through its own Content-Security-Policy. A
-// feature that reaches another host (sign-in, payments, a model download)
-// adds that host to the header's connect-src or script-src; the measurement
-// hosts stay beside it, whatever else the header names. Pitch Changer
-// (2026-12-10): the build that turned sign-in on wrote `connect-src 'self'`
-// plus Google's sign-in hosts, and every GA4 and Plausible hit was refused
-// while the page still carried both tags. withMeasurementHosts runs on the
-// final header, so the header can grow anywhere above it. A directive the
-// header leaves out allows everything already; with default-src only, the
-// directive is spelled out from it. Must stay a superset of what
-// shared/measurement-csp.ts reads on the live page.
-const MEASUREMENT_SCRIPT_HOSTS = [
-  "https://www.googletagmanager.com", "https://*.googletagmanager.com",
-  "https://www.google-analytics.com", "https://*.google-analytics.com",
-  "https://www.clarity.ms", "https://*.clarity.ms",
-  "https://static.cloudflareinsights.com",
+const GOOGLE_REPORTING_HOSTS = [
+  "https://www.googletagmanager.com",
+  "https://www.google-analytics.com",
+  "https://region1.google-analytics.com",
+  "https://region2.google-analytics.com",
+  "https://analytics.google.com",
+  "https://region1.analytics.google.com",
+  "https://region2.analytics.google.com",
+  "https://www.google.com",
+];
+// Clarity can select a one-letter collection shard. Allow only its collection
+// path there, rather than all traffic to every subdomain of clarity.ms.
+const CLARITY_COLLECTORS = [..."abcdefghijklmnopqrstuvwxyz"].map((shard) => `https://${shard}.clarity.ms/collect`);
+const MEASUREMENT_CONNECT_HOSTS = [
+  ...GOOGLE_REPORTING_HOSTS,
+  "https://www.clarity.ms/collect",
+  ...CLARITY_COLLECTORS,
+  "https://cloudflareinsights.com",
   "https://plausible.io",
 ];
-const MEASUREMENT_CONNECT_HOSTS = [
-  ...MEASUREMENT_SCRIPT_HOSTS,
-  "https://*.analytics.google.com", "https://www.google.com",
-  "https://cloudflareinsights.com",
-];
+const MEASUREMENT_IMAGE_HOSTS = [...GOOGLE_REPORTING_HOSTS, ...CLARITY_COLLECTORS, "https://c.bing.com/c.gif"];
 
-/** `policy` with the measurement hosts (plus `extraHosts`: the site's own Plausible and ad hosts from csp.json) in its connect-src and script-src. */
-export function withMeasurementHosts(policy, extraHosts = []) {
+/** Extend the relevant directives without copying script-only hosts into connect-src. */
+export function withMeasurementHosts(policy, plausibleOrigin = null) {
   const parts = String(policy ?? "").split(";").map((part) => part.trim()).filter(Boolean);
   const named = (name) => parts.findIndex((part) => part.split(/\s+/)[0].toLowerCase() === name);
   const fallback = named("default-src");
-  for (const [directive, hosts] of [["connect-src", MEASUREMENT_CONNECT_HOSTS], ["script-src", MEASUREMENT_SCRIPT_HOSTS]]) {
+  const plausible = typeof plausibleOrigin === "string" && /^https:\/\/[a-z0-9.-]+(?::[0-9]+)?$/i.test(plausibleOrigin) ? [plausibleOrigin] : [];
+  for (const [directive, hosts] of [
+    ["connect-src", [...MEASUREMENT_CONNECT_HOSTS, ...plausible]],
+    ["script-src", [...MEASUREMENT_SCRIPT_HOSTS, ...plausible]],
+    ["img-src", MEASUREMENT_IMAGE_HOSTS],
+  ]) {
     let at = named(directive);
     if (at < 0) {
       if (fallback < 0) continue;
@@ -63,7 +56,7 @@ export function withMeasurementHosts(policy, extraHosts = []) {
     const [name, ...sources] = parts[at].split(/\s+/);
     const kept = sources.filter((source) => source.toLowerCase() !== "'none'");
     const have = new Set(kept.map((source) => source.toLowerCase()));
-    const added = [...hosts, ...extraHosts.filter((host) => /^https:\/\/[a-z0-9*.-]+$/i.test(String(host)))].filter((host) => !have.has(host.toLowerCase()) && have.add(host.toLowerCase()));
+    const added = hosts.filter((host) => !have.has(host.toLowerCase()) && have.add(host.toLowerCase()));
     if (!added.length && kept.length === sources.length) continue;
     parts[at] = [name, ...(kept.length || added.length ? [...kept, ...added] : ["'none'"])].join(" ");
   }
@@ -198,9 +191,11 @@ export default {
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
-    const enforceScriptSrc = String(env.CSP_SCRIPT_SRC ?? "").toLowerCase() === "enforce";
-    if (enforceScriptSrc && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
-      const manifest = await loadCspManifest(env, request.url);
+    const production = env.SHIPSITE_ENVIRONMENT === "production";
+    const html = (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html");
+    const enforceScriptSrc = String(env.CSP_SCRIPT_SRC ?? (production ? "enforce" : "")).toLowerCase() === "enforce";
+    const manifest = html && (production || enforceScriptSrc) ? await loadCspManifest(env, request.url) : null;
+    if (html && enforceScriptSrc) {
       // Unknown paths serve the exported 404 page, so its hashes are the
       // right ones for every 404 response regardless of the requested path.
       const routeKey = response.status === 404 ? "/404" : cspRouteKey(new URL(request.url).pathname);
@@ -213,10 +208,12 @@ export default {
         console.warn(`csp-route-unmapped:${routeKey} — withholding script-src (fail-open)`);
       }
     }
-    const policy = headers.get("Content-Security-Policy") ?? "";
-    if (/(^|;)\s*(connect-src|script-src|default-src)\s/i.test(policy) && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
-      const manifest = await loadCspManifest(env, request.url);
-      headers.set("Content-Security-Policy", withMeasurementHosts(policy, Array.isArray(manifest?.hosts) ? manifest.hosts : []));
+    if (production && html) {
+      const policy = headers.get("Content-Security-Policy") ?? "";
+      // The tool is local: keep same-origin requests and local blob/data assets.
+      // Do not open frame-src for GTM's unused noscript iframe.
+      const reportingPolicy = `${policy}; connect-src 'self' blob:; img-src 'self' data: blob:`;
+      headers.set("Content-Security-Policy", withMeasurementHosts(reportingPolicy, manifest?.plausibleOrigin));
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
