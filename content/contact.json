@@ -1,0 +1,35 @@
+{
+  "title": "BPM Changer Contact",
+  "description": "Use the contact form to report a tempo or download issue, suggest an improvement, or ask about information you sent.",
+  "h1": "Contact",
+  "heroText": "Use the form on this page to write to the owner. This is an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "report-an-issue",
+      "title": "Report an audio issue",
+      "body": "Include your browser, file format, target BPM, and what you expected to hear. If the tempo estimate reads 70 BPM and you count 140 BPM, mention both: that helps identify a half time reading."
+    },
+    {
+      "id": "suggest-an-improvement",
+      "title": "Suggest an improvement",
+      "body": "Tell the owner what you were trying to do and where the tool fell short."
+    },
+    {
+      "id": "ask-about-your-data",
+      "title": "Ask about your data",
+      "body": "For a privacy or deletion request about a previous message, give its approximate date and use the same reply address. See the [privacy notice](/privacy/) for what the site receives."
+    },
+    {
+      "id": "support-scope",
+      "title": "What to expect",
+      "body": "There is no guaranteed reply time. The owner cannot grant permission to use someone else's recording."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact",
+    "url": "https://site.example/contact/"
+  }
+}
