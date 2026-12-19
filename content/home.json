@@ -98,8 +98,16 @@
           "body": "Open the WAV you exported from the tempo changer in a separate player that supports seamless looping. Play it twice through (about 40 seconds in all). Line up a 96 BPM metronome with the first beat. Does the first beat of the second pass land on the click? If not, check both ends of the file for extra silence or a cut-off beat first."
         },
         {
-          "title": "Speed up from 100 to 125",
-          "body": "That’s 1.25 times the original speed. A two-minute track will run for about one minute and 36 seconds. If you’re building speed gradually, pick the next pace you can play cleanly rather than jumping straight to performance tempo."
+          "title": "Fit a minute of music into 48 seconds",
+          "body": "To fit 60 seconds of music at 100 BPM into 48 seconds, enter 125 BPM as the target tempo.",
+          "details": [
+            "Target BPM = Original BPM × original duration ÷ target duration",
+            "100 × 60 ÷ 48 = 125",
+            "Original BPM: 100",
+            "Target BPM: 125",
+            "60 × 100 ÷ 125 = 48 seconds",
+            "With this bpm changer online, 48 seconds is the estimated duration of the whole track after speeding it up. The tool does not trim the ending."
+          ]
         }
       ]
     },
