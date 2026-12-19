@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  line-height: 1.55;
+  color: #182334;
+  background: #fff;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 2.5rem);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.15;
+}
+
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+.detector {
+  padding: clamp(0.75rem, 3vw, 1.25rem);
+  border: 1px solid #788699;
+  border-radius: 0.5rem;
+  background: #f4f7fb;
+}
+
+.detector h2 {
+  margin: 0 0 0.5rem;
+}
+
+.detector label {
+  display: block;
+  font-weight: 600;
+}
+
+.detector input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin-block-start: 0.25rem;
+}
+
+.detector input,
+.detector button {
+  font: inherit;
+}
+
+.detector button,
+.detector input::file-selector-button {
+  min-height: 44px;
+}
+
+.detector :focus-visible {
+  outline: 3px solid #1b56a7;
+  outline-offset: 3px;
+}
+
+#detector-status {
+  margin: 0.75rem 0 0;
+}
+
+#detector-status:empty {
+  margin: 0;
+}
+
+#detector-retry {
+  margin-block-start: 0.75rem;
+}

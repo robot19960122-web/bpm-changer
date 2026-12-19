@@ -1,0 +1,157 @@
+{
+  "title": "BPM Changer — Free Online Tempo Changer",
+  "description": "Use BPM Changer for free to set a new tempo, hear it in the original key, and save a WAV without uploading your audio.",
+  "h1": "BPM Changer",
+  "heroText": "BPM Changer lets you change the tempo of an audio file for free, with no account. Your recording stays on your device, from the first listen to the finished download.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Tempo, not tuning",
+      "body": "Tempo is measured in beats per minute. Changing tempo moves the beats closer together or farther apart; keeping pitch steady lets you play the same notes at the new speed without retuning.",
+      "table": {
+        "caption": "When another workflow fits",
+        "columns": [
+          "Tool",
+          "How it works"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Audioalter",
+              "Submit the recording for processing before download."
+            ],
+            "status": "working",
+            "recordKey": "audioalter-tempo",
+            "evidenceRefs": [
+              "ev_046"
+            ],
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://audioalter.com/tempo"
+          },
+          {
+            "cells": [
+              "Audacity",
+              "Apply Change Tempo to a selection in a desktop editor when only part of a recording needs a new pace."
+            ],
+            "status": "working",
+            "recordKey": "audacity-change-tempo",
+            "evidenceRefs": [
+              "ev_034"
+            ],
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://manual.audacityteam.org/man/change_tempo.html"
+          }
+        ],
+        "lastCheckedAt": "2026-12-11"
+      }
+    },
+    {
+      "id": "workflow",
+      "title": "From recording to practice",
+      "body": "Start with a copy of the track you want to practise to. Keep the source handy if you later want to make another version at a different speed.",
+      "steps": [
+        {
+          "title": "Check the starting beat",
+          "body": "Open your track and check the original BPM. The tempo estimate may count twice as many beats as you hear, for example 160 instead of 80. If it reads in double time, correct it first."
+        },
+        {
+          "title": "Pick a pace you can follow",
+          "body": "Set your target BPM and listen to the tempo preview. Play along with the hardest phrase. Can you land the last note cleanly before the next phrase starts?"
+        },
+        {
+          "title": "Save the take you heard",
+          "body": "Download the previewed result as a PCM WAV. Play it in a separate music player after closing this page. Add the practice tempo to the filename so you can identify it later."
+        }
+      ]
+    },
+    {
+      "id": "formats-and-limits",
+      "title": "Files you can open",
+      "body": "Use MP3 input or a WAV encoded as PCM, meaning it contains uncompressed samples. As [Microsoft’s guide to WAV files](https://learn.microsoft.com/en-us/windows/win32/xaudio2/resource-interchange-file-format--riff-) shows, the same container can hold other encodings.",
+      "items": [
+        {
+          "title": "If the file won’t open",
+          "body": "Try playing the whole file in your usual player. [MDN’s guide to browser audio decoding](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData) explains why the browser needs the complete file, not a fragment."
+        },
+        {
+          "title": "If processing takes a while",
+          "body": "Keep the page open while your device works. If your browser is struggling to keep up, close other tabs or apps you’re not using before trying again."
+        },
+        {
+          "title": "If a long recording fails",
+          "body": "Try a shorter source file. Your device needs room for the decoded recording, which can take up much more memory than the saved file takes up on disk."
+        }
+      ]
+    },
+    {
+      "id": "pace-examples",
+      "title": "What the numbers mean",
+      "body": "Divide the target tempo by the starting tempo to get the playback speed ratio. The duration changes in the opposite direction: divide the original duration by that ratio.",
+      "items": [
+        {
+          "title": "Slow down from 120 to 96",
+          "body": "That’s 0.8 times the original speed. A three-minute track will run for about three minutes and 45 seconds. The extra time gives you more room between beats to work through a fingering change. Try eight bars of steady 4/4 with no silence at either end. Those 32 beats take 16 seconds at 120 BPM and 20 seconds at 96 BPM."
+        },
+        {
+          "title": "Does the loop stay in time?",
+          "body": "Open the WAV you exported from the tempo changer in a separate player that supports seamless looping. Play it twice through (about 40 seconds in all). Line up a 96 BPM metronome with the first beat. Does the first beat of the second pass land on the click? If not, check both ends of the file for extra silence or a cut-off beat first."
+        },
+        {
+          "title": "Fit a minute of music into 48 seconds",
+          "body": "To fit 60 seconds of music at 100 BPM into 48 seconds, enter 125 BPM as the target tempo.",
+          "details": [
+            "Target BPM = Original BPM × original duration ÷ target duration",
+            "100 × 60 ÷ 48 = 125",
+            "Original BPM: 100",
+            "Target BPM: 125",
+            "60 × 100 ÷ 125 = 48 seconds",
+            "With this bpm changer online, 48 seconds is the estimated duration of the whole track after speeding it up. The tool does not trim the ending."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice-notes",
+      "title": "Listen before you save",
+      "body": "Listen to parts of the track where a change in sound would get in the way of practice.",
+      "items": [
+        {
+          "title": "Check a sharp attack",
+          "body": "Try a passage with a clear drum hit or plucked note. If a large tempo change makes the timing hard to hear, try a pace closer to the recorded tempo."
+        },
+        {
+          "title": "Check a sustained note",
+          "body": "Listen to a held vocal or guitar note. If it sounds uneven, try a smaller change and check whether that version still gives you enough time to follow the part."
+        }
+      ]
+    },
+    {
+      "id": "site-details",
+      "title": "Who runs this tool",
+      "body": "This is an independent site run by its owner. Read [about the tool](/about/), see the [privacy policy](/privacy/) and [cookie notice](/cookies/), or check the [terms for using recordings](/terms/)."
+    },
+    {
+      "id": "start",
+      "title": "Set your practice tempo",
+      "body": "[Open your track](#tool)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "BPM Changer",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+}

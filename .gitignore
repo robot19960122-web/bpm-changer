@@ -1,0 +1,10 @@
+node_modules/
+.next/
+dist/
+out/
+.cache/
+*.tsbuildinfo
+.DS_Store
+.env*
+.dev.vars*
+.wrangler/
