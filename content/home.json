@@ -7,8 +7,8 @@
   "sections": [
     {
       "id": "tool",
-      "title": "Tempo, not tuning",
-      "body": "Tempo is measured in beats per minute. Changing tempo moves the beats closer together or farther apart; keeping pitch steady lets you play the same notes at the new speed without retuning.",
+      "title": "Will I need to retune if I speed up the backing track?",
+      "body": "No. If your instrument is already in tune and the track’s pitch is preserved, you don’t need to retune. Choose a backing track from your device, then play the original file in your usual player and match a sustained note on your instrument. Check Original BPM, set Target BPM higher, then generate and play the preview. Match that same sustained note again on your instrument.",
       "items": [
         {
           "title": "Which setting matches your metronome?",
