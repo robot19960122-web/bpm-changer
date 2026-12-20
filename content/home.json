@@ -12,7 +12,7 @@
       "items": [
         {
           "title": "Which setting matches your metronome?",
-          "body": "To match a metronome with this bpm changer online, choose an MP3 or PCM WAV from your device in the tool above. Check the estimated Original BPM or enter it yourself, then enter your metronome’s BPM as the Target BPM. Generate the preview and press Play to hear the adjusted track at its original pitch."
+          "body": "Check Original BPM against the recording’s tempo. Enter your practice metronome reading in Target BPM."
         },
         {
           "title": "Set a target BPM or a speed percentage",
