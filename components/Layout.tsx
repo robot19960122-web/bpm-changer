@@ -460,13 +460,14 @@ export function Header({ brand, links, group, actions, menuLabel = "Menu", class
 }
 
 /** The site's footer: one column per group of links (every inner page is in one), then the small print. */
-export function Footer({ children, smallprint, className }: { children: ReactNode; smallprint?: ReactNode; className?: string }) {
+export function Footer({ children, smallprint, featured, className }: { children: ReactNode; smallprint?: ReactNode; featured?: ReactNode; className?: string }) {
   return (
     <footer className={join("ss-footer ss-lines", className)} data-chrome="site">
       <SiteEvents />
       <div className="ss-container">
         <div className="ss-footer-columns">{children}</div>
         {smallprint ? <div className="ss-footer-small">{smallprint}</div> : null}
+        {featured}
       </div>
     </footer>
   );

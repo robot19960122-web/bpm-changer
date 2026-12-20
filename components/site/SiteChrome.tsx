@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { Footer, Header } from '@/components/Layout';
 import type { SiteConfig } from '@/lib/site-config';
 import { uiStringsFor } from '@/lib/ui-strings';
+import { FeaturedDirectories } from './FeaturedDirectories';
 
 const normalizePath = (path: string) => path.replace(/\/+$/, '') || '/';
 
@@ -21,7 +22,7 @@ export function SiteHeader({ config }: { config: SiteConfig }) {
 }
 
 export function SiteFooter({ config }: { config: SiteConfig }) {
-  return <Footer smallprint={config.footerNote && <p>{config.footerNote}</p>}>
+  return <Footer smallprint={config.footerNote && <p>{config.footerNote}</p>} featured={<FeaturedDirectories />}>
     <p className="site-brand">{config.brandName}</p>
     {config.footerGroups?.map(group => <nav key={group.title} aria-label={group.title}>
       <h2>{group.title}</h2>
