@@ -86,6 +86,15 @@
             "60 × 100 ÷ 125 = 48 seconds",
             "With this bpm changer online, 48 seconds is the estimated duration of the whole track after speeding it up. The tool does not trim the ending."
           ]
+        },
+        {
+          "title": "What BPM should I enter for 0.75× speed?",
+          "body": "For a track at 112 BPM, enter 84 BPM to play it at three-quarters of its original speed. This audio speed changer takes a target BPM rather than a speed percentage, so multiply the original BPM by the speed multiplier before entering it in the tempo changer.",
+          "details": [
+            "Target BPM = Original BPM × speed multiplier",
+            "112 × 0.75 = 84",
+            "In the bpm changer above, use the file picker to open a local MP3 or PCM WAV. Check that Original BPM is 112 and correct the estimate if needed. Enter 84 in Target BPM, generate the preview, then press Play to hear the slower track at its original pitch."
+          ]
         }
       ]
     },
