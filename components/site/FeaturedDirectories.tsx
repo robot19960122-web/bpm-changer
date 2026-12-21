@@ -5,6 +5,7 @@ const directories = [
   { name: 'TheMicroSaaSDir', href: 'https://themicrosaasdir.com/product/bpm-changer?ref=badge', image: '/badges/themicrosaasdir.svg', width: 182, height: 46 },
   { name: 'Twelve Tools', href: 'https://twelve.tools/', image: '/badges/twelve-tools.svg', width: 148, height: 40 },
   { name: 'TinyShelf', href: 'https://www.tinyshelf.co/?ref=bpmchanger.com', image: 'https://www.tinyshelf.co/badge/tinyshelf-badge-dark-f4d1216a.svg', width: 216, height: 64 },
+  { name: 'neeed.directory', href: 'https://neeed.directory', image: 'https://neeed.directory/badges/neeed-badge-light.svg', width: 139, height: 44 },
 ];
 
 export function FeaturedDirectories() {
