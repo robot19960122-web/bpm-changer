@@ -9,7 +9,10 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   return <>
     <SiteHeader config={config} />
     <main id="main-content" tabIndex={-1}>
-      <HeroTool title={content.h1} intro={content.heroText}><TempoTool t={t} /></HeroTool>
+      <HeroTool title={content.h1} intro={content.heroText}>
+        <TempoTool t={t} />
+        {'toolSummary' in content && typeof content.toolSummary === 'string' && <p>{content.toolSummary}</p>}
+      </HeroTool>
       {content.sections.map((section) => {
         if (section.id === 'start') return <Closing key={section.id} id={section.id} title={section.title} action={<a className="ss-button" href="#tool">{t.homeReturn}</a>} />;
         const entries = section.steps ?? section.items;
