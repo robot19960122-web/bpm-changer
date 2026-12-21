@@ -2,7 +2,8 @@
   "title": "BPM Changer — Free Online Tempo Changer",
   "description": "Use BPM Changer for free to set a new tempo, hear it in the original key, and save a WAV without uploading your audio.",
   "h1": "BPM Changer",
-  "heroText": "BPM Changer lets you change the tempo of an audio file for free, with no account. Your recording stays on your device, from the first listen to the finished download.",
+  "heroText": "BPM Changer lets you change the tempo of an audio file for free, with no account.",
+  "toolSummary": "Use this BPM changer online for free without signing up to set a target BPM, preview the new tempo at the original pitch, and download a PCM WAV file.",
   "ctas": [],
   "sections": [
     {
