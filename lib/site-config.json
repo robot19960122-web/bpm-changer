@@ -42,7 +42,7 @@
       "copyContractRef": "copy:754bdb727de6d41b9052181f181d958a524d425fe9d4d775ccdfb6d5b87a14a8",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-13"
+      "lastModified": "2026-12-22"
     },
     {
       "path": "/about",
@@ -189,7 +189,8 @@
       "description": "Use BPM Finder to estimate MP3 or PCM WAV tempo locally. Free: one analysis per day, up to 10 MB and 3 minutes.",
       "index": true,
       "canonical": "https://bpmchanger.com/bpm-finder",
-      "navLabel": "BPM Finder"
+      "navLabel": "BPM Finder",
+      "lastModified": "2026-12-22"
     },
     {
       "path": "/pricing",
