@@ -1,8 +1,9 @@
 "use client";
 
+import {readDraft,writeDraft} from '@/lib/tool-session';
 import UpgradeNotice from './UpgradeNotice';
 import {useFileLimits} from '@/lib/use-file-limits';
-import {fileLimits,reserveFreeUse,FreeLimitError,type Reservation} from '@/lib/free-usage';
+import {checkAllowance,fileLimits,reserveFreeUse,FreeLimitError,type Reservation} from '@/lib/free-usage';
 import { takeAudioTransfer } from '@/lib/audio-handoff';
 import { useEffect, useRef, useState } from 'react';
 import { ToolFrame, PrimaryAction } from '@/components/Layout';
@@ -37,6 +38,13 @@ export function TempoTool({ t }: { t: UiStrings }) {
   const worker = useRef<Worker | null>(null);
   const generation = useRef(0);
   const urls = useRef({source: '', result: ''});
+  const fileRef=useRef<File|null>(null),resultBlob=useRef<Blob|undefined>(undefined);
+  const [draftReady,setDraftReady]=useState(false),[storageNote,setStorageNote]=useState('');
+  useEffect(()=>{let active=true;const token=generation.current;
+    if(new URL(window.location.href).searchParams.has('audioTransfer')){setDraftReady(true);return;}
+    void readDraft('changer').then(async d=>{if(!d||!active||token!==generation.current)return;const context=new AudioContext();try{const buffer=await context.decodeAudioData(await d.file.arrayBuffer());if(!active||token!==generation.current)return;fileRef.current=d.file;urls.current.source=URL.createObjectURL(d.file);setSource({bytes:d.file.size,name:d.file.name,buffer,url:urls.current.source});bpmEdited.current={original:true,target:true};setOriginal(d.original||'');setTarget(d.target||'');if(d.output&&d.seconds&&d.resultOriginal&&d.resultTarget){resultBlob.current=d.output;urls.current.result=URL.createObjectURL(d.output);setResult({url:urls.current.result,seconds:d.seconds,original:d.resultOriginal,target:d.resultTarget,peaks:new Float32Array()});}}finally{void context.close();}}).catch(()=>{if(active)setStorageNote('Could not restore the previous file. Choose it again.');}).finally(()=>{if(active)setDraftReady(true);});return()=>{active=false;};
+  },[]);
+  useEffect(()=>{if(!draftReady||!fileRef.current)return;const save=()=>{if(fileRef.current)void writeDraft('changer',{file:fileRef.current,original,target,output:result?resultBlob.current:undefined,seconds:result?.seconds,resultOriginal:result?.original,resultTarget:result?.target}).catch(()=>setStorageNote('Could not save this file for recovery. Keep this page open.'));};const timer=setTimeout(save,150);window.addEventListener('pagehide',save);return()=>{clearTimeout(timer);window.removeEventListener('pagehide',save);};},[source,result,original,target,draftReady]);
   useEffect(() => {
     const url=new URL(window.location.href);const id=url.searchParams.get('audioTransfer');
     if (!id) return;
@@ -62,7 +70,7 @@ export function TempoTool({ t }: { t: UiStrings }) {
   function invalidate() {
     media.current?.pause();
     URL.revokeObjectURL(urls.current.result); urls.current.result = '';
-    setResult(undefined); setPlaying(false); setPosition(0); setCompare(false); setError('');setLimited(false);
+    resultBlob.current=undefined;setResult(undefined); setPlaying(false); setPosition(0); setCompare(false); setError('');setLimited(false);
   }
   function clearPreviousTempos() {
     if (!source) return;
@@ -71,6 +79,7 @@ export function TempoTool({ t }: { t: UiStrings }) {
   }
   async function load(file: File, replacing = Boolean(source)) {
     if (replacing) clearPreviousTempos();
+    fileRef.current=null;void writeDraft('changer',null).catch(()=>{});
     cancel(); invalidate();
     URL.revokeObjectURL(urls.current.source); urls.current.source = '';
     setSource(undefined);
@@ -79,7 +88,7 @@ export function TempoTool({ t }: { t: UiStrings }) {
     let context: AudioContext | undefined;
     let buffer: AudioBuffer;
     try {
-      const limits=await fileLimits();if(file.size>limits.maxBytes)throw new FreeLimitError('This file exceeds your plan’s file-size limit.');
+      await checkAllowance('changer');if(token!==generation.current)return;const limits=await fileLimits();if(file.size>limits.maxBytes)throw new FreeLimitError('This file exceeds your plan’s file-size limit.');
       if (!/\.(mp3|wav)$/i.test(file.name)) throw new Error('format');
       const bytes = await file.arrayBuffer();
       if (token !== generation.current) return;
@@ -95,6 +104,7 @@ export function TempoTool({ t }: { t: UiStrings }) {
       }
       return;
     } finally { if (context) void context.close().catch(() => {}); }
+    fileRef.current=file;
     urls.current.source = URL.createObjectURL(file);
     setSource({ bytes:file.size, name: file.name, buffer, url: urls.current.source });
     setStage('analyze'); setProgress(16);
@@ -162,7 +172,10 @@ export function TempoTool({ t }: { t: UiStrings }) {
         }
         if (data.wav) {
           try{await held.commit();}catch{fail();return;}if(token!==generation.current)return;reservation.current=null;
-          const url = URL.createObjectURL(new Blob([data.wav], { type: 'audio/wav' }));
+          resultBlob.current=new Blob([data.wav], {type:'audio/wav'});
+          const url = URL.createObjectURL(resultBlob.current);
+          if(fileRef.current)await writeDraft('changer',{file:fileRef.current,original,target,output:resultBlob.current,seconds:data.seconds,resultOriginal:Number(original),resultTarget:Number(target)}).catch(()=>setStorageNote('Could not save this result for recovery. Keep this page open.'));
+          if(token!==generation.current){URL.revokeObjectURL(url);return;}
           urls.current.result = url;
           setResult({ url, seconds: data.seconds, original: Number(original), target: Number(target), peaks: data.peaks });
           cancel();
@@ -183,13 +196,12 @@ export function TempoTool({ t }: { t: UiStrings }) {
   const stageLabel = stage === 'sample' ? t.toolExampleLoading : stage === 'read' ? t.toolRead : stage === 'analyze' ? t.toolAnalyze : stage === 'write' ? t.toolWrite : t.toolStretch;
   const pickerLabel = source ? t.toolChange : t.toolChoose;
   return <div data-capability="tempo-change" data-operation="tool-spec" data-state={phase}>
-    {limited && <UpgradeNotice/>}
     <ToolFrame id="tool" label={t.toolTitle} className="tempo-frame" input={<div className="tempo-input">
       <input ref={picker} id="audio" data-tool-input="audio" aria-label={t.toolChoose} type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" className="tempo-file-input" onChange={e => { const file = e.currentTarget.files?.[0]; e.currentTarget.value = ''; if (file) void load(file); }} />
-      <div className={`tempo-drop${drag ? ' is-dragover' : ''}${source ? ' has-file' : ''}`} onDragOver={e => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)} onDrop={e => { e.preventDefault(); setDrag(false); const file = e.dataTransfer.files[0]; if (file) void load(file); }}>
-        {source ? <div className="tempo-file"><strong>{source.name}</strong><span>{duration(source.buffer.duration)}</span></div> : <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2"><path d="M16 22V5m-7 7 7-7 7 7M5 21v6h22v-6"/></svg>}
+      <div className={`tempo-drop${drag ? ' is-dragover' : ''}${source&&!limited ? ' has-file' : ''}`} onDragOver={e => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)} onDrop={e => { e.preventDefault(); setDrag(false); const file = e.dataTransfer.files[0]; if (file) void load(file); }}>
+        {limited?<UpgradeNotice/>:<>        {source ? <div className="tempo-file"><strong>{source.name}</strong><span>{duration(source.buffer.duration)}</span></div> : <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2"><path d="M16 22V5m-7 7 7-7 7 7M5 21v6h22v-6"/></svg>}
         <button type="button" className={source ? 'tempo-link' : 'tempo-secondary'} onClick={() => picker.current?.click()}>{pickerLabel}</button>
-        {!source && <p>{t.toolHint}</p>}<p>{displayedLimits?`Up to ${displayedLimits.maxBytes/1048576} MB · Up to ${displayedLimits.maxSeconds/60} minutes · Mono or stereo`:'Checking file limits…'}</p>
+        {!source && <p>{t.toolHint}</p>}<p>{displayedLimits?`Up to ${displayedLimits.maxBytes/1048576} MB · Up to ${displayedLimits.maxSeconds/60} minutes · Mono or stereo`:'Checking file limits…'}</p></>}
       </div>
       <div className="ss-fields tempo-fields">
         <label className="ss-field" htmlFor="original-bpm"><span className="ss-field-label">{t.toolOriginal}</span><input className="ss-field-control" ref={originalInput} id="original-bpm" data-tool-input="original-bpm" type="number" min="1" max="999" step="any" value={original} disabled={stage === 'stretch' || stage === 'write'} onChange={e => { bpmEdited.current.original = true; invalidate(); setEstimated(false); setOriginal(e.target.value); }} /></label>
@@ -219,6 +231,8 @@ export function TempoTool({ t }: { t: UiStrings }) {
       </div>
       {error && <p role="alert" className="tempo-error">{error}</p>}
     </div> : undefined} />
+    {storageNote&&<p role="status">{storageNote}</p>}
+    {source&&<p className="tool-draft-note">Local file, settings and result recovery lasts up to 30 minutes when browser storage is available.<button className="tempo-link" onClick={()=>{cancel();invalidate();fileRef.current=null;setSource(undefined);setOriginal('');setTarget('');URL.revokeObjectURL(urls.current.source);urls.current.source='';void writeDraft('changer',null).catch(()=>{});}}>Clear file</button></p>}
     <div className="tempo-example">
       <button className="tempo-link" type="button" data-shipsite-example aria-controls="tool" aria-disabled={Boolean(stage)} onClick={() => { if (!stage) void loadExample(); }}>{t.toolExample}</button>
       <p data-shipsite-example-credit><a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037">{t.toolExampleTrack}</a>{t.toolExampleAttribution}<a href="https://creativecommons.org/licenses/by/3.0/">{t.toolExampleLicense}</a>{t.toolExampleEdit}</p>
