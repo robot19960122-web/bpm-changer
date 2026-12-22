@@ -1,0 +1,17 @@
+{
+  "projectId": "bpmchanger-com",
+  "projectName": "BPM Changer",
+  "status": "web_client_created_production_audience",
+  "authorizedOriginsPlanned": [
+    "https://bpmchanger.com"
+  ],
+  "publicHome": "https://bpmchanger.com",
+  "privacy": "https://bpmchanger.com/privacy",
+  "terms": "https://bpmchanger.com/terms",
+  "clientId": "386591070310-uputv9dk6av9rp9huejm2vvgun7pgn6h.apps.googleusercontent.com",
+  "supportEmailException": {
+    "scope": "Google OAuth consent screen only",
+    "ownerApproved": true,
+    "identityRef": "Dedicated Google Cloud project support contact"
+  }
+}

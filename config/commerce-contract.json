@@ -1,0 +1,69 @@
+{
+  "site": "bpmchanger.com",
+  "status": "live_and_sandbox_catalogs_created_payment_runtime_not_enabled",
+  "billingEnabled": false,
+  "currency": "usd",
+  "pro": {
+    "monthlyCents": 990,
+    "firstMonthCents": 499,
+    "introDiscountCents": 491,
+    "introEligibility": "first_pro_subscription_only",
+    "finderPerPeriod": 300,
+    "changerPerPeriod": 100,
+    "maxBytes": 104857600,
+    "maxDurationSeconds": 1200
+  },
+  "pro_plus": {
+    "monthlyCents": 1990,
+    "finderPerPeriod": 1000,
+    "changerPerPeriod": 400,
+    "maxBytes": 209715200,
+    "maxDurationSeconds": 3600
+  },
+  "refundPolicy": {
+    "requestWindowDays": 7,
+    "requiresUnusedCurrentPeriodAllowance": true
+  },
+  "cancellation": "access_until_current_paid_period_end",
+  "testAndLiveCatalogsMustBeSeparate": true,
+  "returnPageGrantsEntitlements": false,
+  "trustedPaymentWebhookRequired": true,
+  "stripeAccounts": {
+    "production": "acct_1UpIIFGftmSczWYs",
+    "sandbox": "acct_1Uozu5GVbhSyorxq"
+  },
+  "accountVerification": {
+    "productionChargesEnabled": true,
+    "productionPayoutsEnabled": true,
+    "activeProductsFound": 0,
+    "activePricesFound": 0,
+    "checkedAt": "2026-12-22T03:00:37.808096+00:00"
+  },
+  "taxPolicy": "No Stripe Tax integration requested; existing account settings preserved. Not a tax-exemption determination.",
+  "liveCatalog": {
+    "pro": {
+      "productId": "prod_Vr1UpM4eTkTaoE",
+      "priceId": "price_1UpJRbGftmSczWYsyYAjFzvV"
+    },
+    "pro_plus": {
+      "productId": "prod_Vr1UdAdtGtTjfD",
+      "priceId": "price_1UpJRrGftmSczWYsGegQYyMl"
+    },
+    "proIntroCoupon": "bpm_pro_first_month_499_v1",
+    "portalConfigurationId": "bpc_1UpKLQGftmSczWYsFclXrmot",
+    "webhookEndpointId": "we_1UpKLjGftmSczWYsXsqYmzFL"
+  },
+  "sandboxCatalog": {
+    "pro": {
+      "productId": "prod_Vr1WEY53yzAvOl",
+      "priceId": "price_1UpJTEGVbhSyorxq8zbFOwNJ"
+    },
+    "pro_plus": {
+      "productId": "prod_Vr1WJjFRD18jiO",
+      "priceId": "price_1UpJTFGVbhSyorxq3teT4zfN"
+    },
+    "proIntroCoupon": "bpm_pro_first_month_499_v1",
+    "portalConfigurationId": "bpc_1UpKM8GVbhSyorxqdzfXXHHY",
+    "webhookEndpointId": "we_1UpKM9GVbhSyorxqLbsBvN7m"
+  }
+}

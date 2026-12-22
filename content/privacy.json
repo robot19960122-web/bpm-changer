@@ -13,12 +13,12 @@
     {
       "id": "processors",
       "title": "Processors",
-      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings). No other party receives it."
+      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings). No other party receives it. Google processes sign-in information for the Google login flow. Stripe hosts payment and billing management when paid checkout is enabled; payment details are entered with Stripe."
     },
     {
       "id": "retention",
       "title": "Retention",
-      "body": "Audio decoding and processing run on your device. The tool uses browser localStorage for daily usage counts and short-lived processing reservations. Counts reset on the next tool use on a new UTC day; old keys can remain until overwritten or cleared. Reservations stop blocking new work after ten minutes. When you choose Change tempo in Finder, a file and its BPM are saved in local IndexedDB with a one-use reference valid for ten minutes. Reading the reference deletes it. Unused expired transfers are removed on a later transfer save; validity expiry does not itself erase stored file bytes. Clear this site’s browser data to remove these local records. Audio is not uploaded for these operations."
+      "body": "Audio decoding and processing run on your device. The tool uses browser localStorage for daily usage counts and short-lived processing reservations. Counts reset on the next tool use on a new UTC day; old keys can remain until overwritten or cleared. Reservations stop blocking new work after ten minutes. When you choose Change tempo in Finder, a file and its BPM are saved in local IndexedDB with a one-use reference valid for ten minutes. Reading the reference deletes it. Unused expired transfers are removed on a later transfer save; validity expiry does not itself erase stored file bytes. Clear this site’s browser data to remove these local records. Audio is not uploaded for these operations. Signed-in processing reservations last up to two hours. Account-linked processing records remain until a reviewed account-deletion request; the account page shows up to 50 recent records. Payment identifiers and paid-period records are retained where required for billing, refunds and fraud review. No payment-card details are stored by this site."
     },
     {
       "id": "rights-contact",
@@ -33,7 +33,12 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Audio and downloadable results stay on your device. For signed-in users, the site records account-linked tool type, file size, duration, processing status and timestamps to manage allowances and show recent processing. File names and audio content are not stored on the server. Anonymous free usage uses browser-local counters."
+    },
+    {
+      "id": "google-account",
+      "title": "Google account information",
+      "body": "When you choose Google sign-in, the server verifies your Google identity and stores your Google subject identifier, name, verified email address, available profile photo URL, registration time and successful login times. Google passwords and ID tokens are not stored. A first-party secure HttpOnly cookie identifies your session for up to 30 days. Logout revokes that session. Account and login records remain in the site database until removed through a reviewed account-deletion request; contact the site operator for deletion. The login method label reflects the client-reported button or One Tap selection."
     }
   ],
   "schema": {

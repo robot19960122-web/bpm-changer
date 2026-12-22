@@ -33,7 +33,7 @@
     {
       "id": "terms",
       "title": "Terms",
-      "body": "By using BPM Changer you agree to these terms. If you do not agree, please stop using the site. The site is free to use and needs no account; you can stop using it at any time without telling anyone."
+      "body": "By using BPM Changer you agree to these terms. If you do not agree, please stop using the site. Free tools can be used without an account; Google sign-in is optional for account features. Paid checkout remains unavailable until enabled on the site."
     },
     {
       "id": "your-content",
@@ -49,12 +49,17 @@
       "id": "changes-to-these-terms",
       "title": "Changes To These Terms",
       "body": "These terms may change as the site changes. The updated terms are published on this page and apply from then on; continuing to use the site after an update means you accept them."
+    },
+    {
+      "id": "billing-refunds",
+      "title": "Subscriptions, cancellation and refunds",
+      "body": "When paid checkout is enabled, Pro costs USD $9.90 per month, with a one-time $4.99 first month for the first Pro subscription. Pro+ costs USD $19.90 per month. Subscriptions renew monthly until canceled. Cancel through account billing management; access continues until the current paid period ends. Unused processing does not roll over. You may request a refund within 7 days of payment if the current paid-period allowance has not been used; contact support@bpmchanger.com. Refunds require review and are not automatic. Mandatory legal rights are unaffected. Refunded or disputed payments may require a billing review before paid access is restored."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Terms of Service",
-    "dateModified": "2026-12-11"
+    "dateModified": "2026-12-22"
   }
 }

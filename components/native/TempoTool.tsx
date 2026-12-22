@@ -1,17 +1,19 @@
 "use client";
 
 import UpgradeNotice from './UpgradeNotice';
-import {FREE_MAX_BYTES,FREE_MAX_SECONDS,reserveFreeUse,FreeLimitError,type Reservation} from '@/lib/free-usage';
+import {useFileLimits} from '@/lib/use-file-limits';
+import {fileLimits,reserveFreeUse,FreeLimitError,type Reservation} from '@/lib/free-usage';
 import { takeAudioTransfer } from '@/lib/audio-handoff';
 import { useEffect, useRef, useState } from 'react';
 import { ToolFrame, PrimaryAction } from '@/components/Layout';
 import { formatMessage, type UiStrings } from '@/lib/ui-strings';
 
-type Source = { name: string; buffer: AudioBuffer; url: string };
+type Source = { bytes:number; name: string; buffer: AudioBuffer; url: string };
 type Result = { url: string; seconds: number; original: number; target: number; peaks: Float32Array };
 const duration = (seconds: number) => { const n = Math.round(seconds || 0); return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`; };
 
 export function TempoTool({ t }: { t: UiStrings }) {
+  const displayedLimits=useFileLimits();
   const [limited,setLimited]=useState(false);
   const reservation=useRef<Reservation|null>(null);
   const [source, setSource] = useState<Source>();
@@ -77,14 +79,14 @@ export function TempoTool({ t }: { t: UiStrings }) {
     let context: AudioContext | undefined;
     let buffer: AudioBuffer;
     try {
-      if (file.size > FREE_MAX_BYTES) throw new FreeLimitError('This file exceeds the free 10 MB limit.');
+      const limits=await fileLimits();if(file.size>limits.maxBytes)throw new FreeLimitError('This file exceeds your plan’s file-size limit.');
       if (!/\.(mp3|wav)$/i.test(file.name)) throw new Error('format');
       const bytes = await file.arrayBuffer();
       if (token !== generation.current) return;
       context = new AudioContext();
       buffer = await context.decodeAudioData(bytes);
       if (token !== generation.current) return;
-      if(buffer.duration>FREE_MAX_SECONDS)throw new FreeLimitError('This recording exceeds the free 3-minute limit.');
+      if(buffer.duration>limits.maxSeconds)throw new FreeLimitError('This recording exceeds your plan’s duration limit.');
       if (!buffer.length || buffer.numberOfChannels > 2) throw new Error('format');
     } catch (cause) {
       if (token === generation.current) {
@@ -94,7 +96,7 @@ export function TempoTool({ t }: { t: UiStrings }) {
       return;
     } finally { if (context) void context.close().catch(() => {}); }
     urls.current.source = URL.createObjectURL(file);
-    setSource({ name: file.name, buffer, url: urls.current.source });
+    setSource({ bytes:file.size, name: file.name, buffer, url: urls.current.source });
     setStage('analyze'); setProgress(16);
     try {
       const analyzer = new Worker('/audio/tempo-worker.mjs', { type: 'module' });
@@ -147,7 +149,7 @@ export function TempoTool({ t }: { t: UiStrings }) {
     const token = ++generation.current;
     const fail = () => { if (token === generation.current) { cancel(); setError(t.toolRenderError); } };
     try {
-      const held=await reserveFreeUse('changer');if(token!==generation.current){await held();return;}reservation.current=held;
+      const held=await reserveFreeUse('changer',{bytes:source.bytes,seconds:source.buffer.duration});if(token!==generation.current){await held();return;}reservation.current=held;
       const engine = new Worker('/audio/tempo-worker.mjs', { type: 'module' });
       worker.current = engine;
       engine.onerror = fail;
@@ -187,7 +189,7 @@ export function TempoTool({ t }: { t: UiStrings }) {
       <div className={`tempo-drop${drag ? ' is-dragover' : ''}${source ? ' has-file' : ''}`} onDragOver={e => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)} onDrop={e => { e.preventDefault(); setDrag(false); const file = e.dataTransfer.files[0]; if (file) void load(file); }}>
         {source ? <div className="tempo-file"><strong>{source.name}</strong><span>{duration(source.buffer.duration)}</span></div> : <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2"><path d="M16 22V5m-7 7 7-7 7 7M5 21v6h22v-6"/></svg>}
         <button type="button" className={source ? 'tempo-link' : 'tempo-secondary'} onClick={() => picker.current?.click()}>{pickerLabel}</button>
-        {!source && <p>{t.toolHint}</p>}
+        {!source && <p>{t.toolHint}</p>}<p>{displayedLimits?`Up to ${displayedLimits.maxBytes/1048576} MB · Up to ${displayedLimits.maxSeconds/60} minutes · Mono or stereo`:'Checking file limits…'}</p>
       </div>
       <div className="ss-fields tempo-fields">
         <label className="ss-field" htmlFor="original-bpm"><span className="ss-field-label">{t.toolOriginal}</span><input className="ss-field-control" ref={originalInput} id="original-bpm" data-tool-input="original-bpm" type="number" min="1" max="999" step="any" value={original} disabled={stage === 'stretch' || stage === 'write'} onChange={e => { bpmEdited.current.original = true; invalidate(); setEstimated(false); setOriginal(e.target.value); }} /></label>

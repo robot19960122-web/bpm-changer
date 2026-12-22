@@ -1,3 +1,6 @@
+import {handleAuth} from './backend/auth.mjs';
+import {handleBilling,reconcileBilling} from './backend/billing.mjs';
+import {handleUsage} from './backend/entitlements.mjs';
 import { handleEvents } from "./backend/events.mjs";
 import { handleContact } from "./backend/contact.mjs";
 
@@ -160,6 +163,7 @@ export function cacheControlFor(pathname, status) {
 }
 
 export default {
+  async scheduled(_event,env,ctx){if(env.BILLING_RECONCILE_ENABLED==='true')ctx.waitUntil(reconcileBilling(env));},
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
@@ -175,11 +179,14 @@ export default {
       }
     }
     const pathname = url.pathname;
-    if (/^\/(about|contact|privacy|terms|cookies|bpm-finder|pricing)\/$/.test(pathname)) {
+    if (/^\/(about|contact|privacy|terms|cookies|bpm-finder|pricing|account)\/$/.test(pathname)) {
       url.pathname=pathname.slice(0,-1);
       return Response.redirect(url.href,308);
     }
-    const response = pathname === "/api/_site/contact" ? await handleContact(request, env)
+    const response = pathname.startsWith("/api/billing/") ? await handleBilling(request, env)
+      : pathname.startsWith("/api/usage/") || pathname === "/api/account" ? await handleUsage(request, env)
+      : pathname.startsWith("/api/auth/") ? await handleAuth(request, env)
+      : pathname === "/api/_site/contact" ? await handleContact(request, env)
       : pathname === "/api/_site/events" ? await handleEvents(request, env)
       : await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
@@ -194,13 +201,13 @@ export default {
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
-    headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
+    headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://accounts.google.com https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
     else headers.delete("X-Frame-Options");
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
-    headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
+    headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=(), identity-credentials-get=(self)");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
     const enforceScriptSrc = String(env.CSP_SCRIPT_SRC ?? "").toLowerCase() === "enforce";
     if (enforceScriptSrc && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {

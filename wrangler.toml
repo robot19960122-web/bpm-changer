@@ -39,7 +39,11 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-64739c25-c38-bpm-changer.shipsite-preview.dev"
+BILLING_ENABLED = "true"
+BILLING_RECONCILE_ENABLED = "true"
+STRIPE_MODE = "sandbox"
+STRIPE_PORTAL_CONFIGURATION = "bpc_1UpKM8GVbhSyorxqdzfXXHHY"
+NEXT_PUBLIC_SITE_URL = "https://bpm-changer-preview.robot19960122.workers.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
 [env.production]
@@ -59,6 +63,10 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
+BILLING_ENABLED = "false"
+STRIPE_MODE = "live"
+STRIPE_PORTAL_CONFIGURATION = "bpc_1UpKLQGftmSczWYsFclXrmot"
+GOOGLE_CLIENT_ID = "386591070310-uputv9dk6av9rp9huejm2vvgun7pgn6h.apps.googleusercontent.com"
 NEXT_PUBLIC_SITE_URL = "https://bpmchanger.com"
 SHIPSITE_ENVIRONMENT = "production"
 
@@ -107,3 +115,21 @@ simple = { limit = 60, period = 60 }
 name = "EVENT_RATE_LIMITER"
 namespace_id = "10224"
 simple = { limit = 60, period = 60 }
+
+[[ratelimits]]
+name = "AUTH_RATE_LIMITER"
+namespace_id = "16301"
+simple = { limit = 20, period = 60 }
+
+[[env.preview.ratelimits]]
+name = "AUTH_RATE_LIMITER"
+namespace_id = "16302"
+simple = { limit = 20, period = 60 }
+
+[[env.production.ratelimits]]
+name = "AUTH_RATE_LIMITER"
+namespace_id = "16303"
+simple = { limit = 20, period = 60 }
+
+[env.preview.triggers]
+crons = ["*/5 * * * *"]

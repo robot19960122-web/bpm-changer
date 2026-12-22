@@ -200,6 +200,15 @@
       "index": false,
       "canonical": "https://bpmchanger.com/pricing",
       "navLabel": "Pricing preview"
+    },
+    {
+      "path": "/account",
+      "contentKey": "account",
+      "title": "Your Account — BPM Changer",
+      "description": "Manage your BPM Changer account.",
+      "index": false,
+      "canonical": "/account",
+      "navLabel": "Account"
     }
   ],
   "nav": [

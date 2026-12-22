@@ -1,10 +1,12 @@
 'use client';
 import UpgradeNotice from './UpgradeNotice';
-import {FREE_MAX_BYTES,FREE_MAX_SECONDS,reserveFreeUse,FreeLimitError,type Reservation} from '@/lib/free-usage';
+import {useFileLimits} from '@/lib/use-file-limits';
+import {fileLimits,reserveFreeUse,FreeLimitError,type Reservation} from '@/lib/free-usage';
 import { saveAudioTransfer } from '@/lib/audio-handoff';
 import { useEffect, useRef, useState } from 'react';
 
 export default function BpmFinder() {
+  const displayedLimits=useFileLimits();
   const [limited,setLimited]=useState(false);
   const reservation=useRef<Reservation|null>(null);
   const [sending, setSending] = useState(false);
@@ -22,7 +24,7 @@ export default function BpmFinder() {
     cancel(); const token = generation.current; setError(''); setLimited(false); setResult(null); selected.current=file; setBusy(true);
     let context: AudioContext | undefined;
     try {
-      if(file.size>FREE_MAX_BYTES)throw new FreeLimitError('This file exceeds the free 10 MB limit.');
+      const limits=await fileLimits();if(file.size>limits.maxBytes)throw new FreeLimitError('This file exceeds your plan’s file-size limit.');
       if (!file.size || !/\.(mp3|wav)$/i.test(file.name)) throw new Error('Choose a non-empty MP3 or PCM WAV.');
       const bytes = await file.arrayBuffer();
       if (token !== generation.current) return;
@@ -30,8 +32,8 @@ export default function BpmFinder() {
       const audio = await context.decodeAudioData(bytes);
       if (token !== generation.current) return;
       if (!audio.length || audio.numberOfChannels > 2 || audio.duration < 5) throw new Error('Use a mono or stereo recording at least 5 seconds long.');
-      if(audio.duration>FREE_MAX_SECONDS)throw new FreeLimitError('This recording exceeds the free 3-minute limit.');
-      const held=await reserveFreeUse('finder');if(token!==generation.current){await held();return;}reservation.current=held;
+      if(audio.duration>limits.maxSeconds)throw new FreeLimitError('This recording exceeds your plan’s duration limit.');
+      const held=await reserveFreeUse('finder',{bytes:file.size,seconds:audio.duration});if(token!==generation.current){await held();return;}reservation.current=held;
       const samples = audio.getChannelData(0).slice(0, audio.sampleRate * 90);
       const engine = new Worker('/audio/tempo-worker.mjs', {type: 'module'}); worker.current = engine;
       const fail = () => { if (generation.current !== token) return; cancel(); setError('No steady beat found. Try a recording with a clearer, regular rhythm.'); };
@@ -63,7 +65,7 @@ export default function BpmFinder() {
     {!busy && !result && <div className="tempo-drop" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f)void analyze(f);}}>
       <button className="tempo-secondary" type="button" onClick={()=>picker.current?.click()}>Choose audio file</button>
       <p>Drop an MP3 or PCM WAV here. Your audio stays on your device.</p>
-      <p>Up to 10 MB · Up to 3 minutes · Mono or stereo · At least 5 seconds</p>
+      <p>{displayedLimits?`Up to ${displayedLimits.maxBytes/1048576} MB · Up to ${displayedLimits.maxSeconds/60} minutes`:'Checking file limits…'} · Mono or stereo · At least 5 seconds</p>
     </div>}
     {busy && <section className="finder-processing" role="status"><h2>Finding the beat</h2><p>{selected.current?.name || 'Sample audio'}</p><progress aria-label="Analyzing audio"/><p>Reading and analyzing on your device…</p><button className="tempo-link" onClick={cancel}>Cancel</button><button className="tempo-link" onClick={()=>picker.current?.click()}>Change file</button></section>}
     {!busy && !result && <div className="finder-actions"><button className="tempo-link" type="button" onClick={()=>void sample()}>Try the sample track</button></div>}
