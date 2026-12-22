@@ -1,0 +1,13 @@
+# Billing operations
+
+Use only the site's approved live Stripe account and production D1. Test/live credentials, customer IDs and database rows must never be copied across environments. Account identifiers and non-secret catalog IDs are in config/commerce-contract.json. Secrets remain in Cloudflare encrypted storage.
+
+Five-minute reconciliation retries up to 20 pending verified event receipts, ordered by last attempt. Cloudflare Workers Logs records `billing_event_pending` with event ID and a bounded error code, and `billing_review_required` with event ID/type. Logs do not contain keys, payment details or customer profiles. An operator must monitor these logs and unresolved billing_events/billing_reviews; this is manual operational monitoring, not an email-alert delivery claim.
+
+For pending fulfillment, inspect the exact Stripe event, Checkout/customer/subscription binding, invoice, payment and local paid period before retrying. A processed receipt or existing invoice period must not be deleted to manufacture a new allowance. A replay may revalidate the immutable paid invoice; it must not clear processing history or change the original period boundaries. An unknown earlier Checkout is reviewed rather than blindly replaced with a second payment request.
+
+For a refund request, verify the requesting account and its mapped Stripe customer, the current paid invoice timestamp (within seven days), and current-period successful processing in processing_jobs. Failed/canceled reservations do not count as successful usage. If a task is still running, wait for its settlement before deciding that the period is unused. Preserve the records. Owner reviews eligibility and performs any authorized financial refund in Stripe; this integration does not autonomously refund funds.
+
+Refund, dispute and early-fraud notifications create a persistent customer billing review and suspend paid access while unresolved. Review the actual Stripe object graph and affected invoice(s), then record the reviewed period decision and resolve only the specific review when appropriate. Never resolve an unrelated customer's review, blanket-clear all holds, or grant access from an email, screenshot or return URL. Keep refunded periods revoked if access must not resume after resolving the hold. Financial action and entitlement repair require separate evidence; resolving a review is not proof funds were refunded.
+
+Cancellation uses the customer portal at the paid-period end. Portal price/quantity changes are disabled because proration/upgrade fulfillment is not implemented. Explain this boundary to customers. Do not change this configuration to permit unsupported prorations without implementing and testing the corresponding invoice/entitlement rules first.

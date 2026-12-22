@@ -172,7 +172,7 @@
             "name": "What if my file exceeds a limit?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The tool explains the limit and links to proposed plans. Paid checkout and larger paid allowances are not active yet."
+              "text": "The BPM Changer explains the limit and links to Pro plans. Sign in to subscribe for larger files, longer recordings and monthly processing allowances."
             }
           },
           {
@@ -180,7 +180,7 @@
             "name": "Do failed tasks count?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Failed, canceled or rejected processing does not use the local daily allowance. Replaying or downloading an existing result does not use another processing."
+              "text": "Failed, canceled or rejected processing does not consume a processing allowance. Replaying or downloading an existing result does not use another processing."
             }
           },
           {
@@ -210,11 +210,11 @@
     },
     {
       "question": "What if my file exceeds a limit?",
-      "answer": "The tool explains the limit and links to proposed plans. Paid checkout and larger paid allowances are not active yet."
+      "answer": "The BPM Changer explains the limit and links to Pro plans. Sign in to subscribe for larger files, longer recordings and monthly processing allowances."
     },
     {
       "question": "Do failed tasks count?",
-      "answer": "Failed, canceled or rejected processing does not use the local daily allowance. Replaying or downloading an existing result does not use another processing."
+      "answer": "Failed, canceled or rejected processing does not consume a processing allowance. Replaying or downloading an existing result does not use another processing."
     },
     {
       "question": "Does audio leave my device?",

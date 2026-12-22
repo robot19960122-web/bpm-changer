@@ -125,6 +125,7 @@ export async function processEvent(env,stripe,event){
  else if(['charge.refunded','charge.dispute.created','radar.early_fraud_warning.created'].includes(event.type)){
   const charge=await stripe.charges.retrieve(event.resource_id);assertMode(charge,env);
   const customer=idOf(charge.customer);if(!customer)throw new Error('risk_customer_missing');
+  console.warn('billing_review_required',event.id,event.type);
   await env.DB.prepare('INSERT INTO billing_reviews(event_id,customer_id,type,created_at) VALUES(?,?,?,?) ON CONFLICT(event_id) DO NOTHING').bind(event.id,customer,event.type,clock()).run();
  }
  // Lifecycle and failed invoices never grant access. Paid periods expire
