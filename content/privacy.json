@@ -13,7 +13,7 @@
     {
       "id": "processors",
       "title": "Processors",
-      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings). No other party receives it. Google processes sign-in information for the Google login flow. Stripe hosts payment and billing management when paid checkout is enabled; payment details are entered with Stripe."
+      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings). No other party receives it. Google processes sign-in information for the Google login flow. Stripe hosts payment and billing management for paid plans; payment details are entered with Stripe."
     },
     {
       "id": "retention",

@@ -74,7 +74,7 @@
     },
     {
       "question": "What happens after the free analysis?",
-      "answer": "After one successful BPM Finder analysis per UTC day, an upgrade notice links to the proposed plans. Paid checkout is not active."
+      "answer": "After one successful BPM Finder analysis per UTC day, an upgrade notice links to Pro plans. Sign in to subscribe for a larger monthly BPM Finder allowance."
     },
     {
       "question": "Can I change the detected tempo?",
@@ -132,7 +132,7 @@
             "name": "What happens after the free analysis?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "After one successful BPM Finder analysis per UTC day, an upgrade notice links to the proposed plans. Paid checkout is not active."
+              "text": "After one successful BPM Finder analysis per UTC day, an upgrade notice links to Pro plans. Sign in to subscribe for a larger monthly BPM Finder allowance."
             }
           },
           {

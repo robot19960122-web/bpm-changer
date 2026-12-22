@@ -33,7 +33,7 @@
     {
       "id": "terms",
       "title": "Terms",
-      "body": "By using BPM Changer you agree to these terms. If you do not agree, please stop using the site. Free tools can be used without an account; Google sign-in is optional for account features. Paid checkout remains unavailable until enabled on the site."
+      "body": "By using BPM Changer you agree to these terms. If you do not agree, please stop using the site. Free tools can be used without an account; Google sign-in is optional for account features. Paid plans require Google sign-in and are billed through Stripe."
     },
     {
       "id": "your-content",
@@ -53,7 +53,7 @@
     {
       "id": "billing-refunds",
       "title": "Subscriptions, cancellation and refunds",
-      "body": "When paid checkout is enabled, Pro costs USD $9.90 per month, with a one-time $4.99 first month for the first Pro subscription. Pro+ costs USD $19.90 per month. Subscriptions renew monthly until canceled. Cancel through account billing management; access continues until the current paid period ends. Unused processing does not roll over. You may request a refund within 7 days of payment if the current paid-period allowance has not been used; contact support@bpmchanger.com. Refunds require review and are not automatic. Mandatory legal rights are unaffected. Refunded or disputed payments may require a billing review before paid access is restored."
+      "body": "Pro costs USD $9.90 per month, with a one-time $4.99 first month for the first Pro subscription. Pro+ costs USD $19.90 per month. Subscriptions renew monthly until canceled. Cancel through account billing management; access continues until the current paid period ends. Unused processing does not roll over. You may request a refund within 7 days of payment if the current paid-period allowance has not been used; contact support@bpmchanger.com. Refunds require review and are not automatic. Mandatory legal rights are unaffected. Refunded or disputed payments may require a billing review before paid access is restored."
     }
   ],
   "schema": {

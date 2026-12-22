@@ -63,7 +63,8 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-BILLING_ENABLED = "false"
+BILLING_ENABLED = "true"
+BILLING_RECONCILE_ENABLED = "true"
 STRIPE_MODE = "live"
 STRIPE_PORTAL_CONFIGURATION = "bpc_1UpKLQGftmSczWYsFclXrmot"
 GOOGLE_CLIENT_ID = "386591070310-uputv9dk6av9rp9huejm2vvgun7pgn6h.apps.googleusercontent.com"
@@ -132,4 +133,7 @@ namespace_id = "16303"
 simple = { limit = 20, period = 60 }
 
 [env.preview.triggers]
+crons = ["*/5 * * * *"]
+
+[env.production.triggers]
 crons = ["*/5 * * * *"]

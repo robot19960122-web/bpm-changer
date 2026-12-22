@@ -195,11 +195,11 @@
     {
       "path": "/pricing",
       "contentKey": "pricing",
-      "title": "Pricing Preview — BPM Changer",
-      "description": "A draft of possible BPM Changer plans. Paid plans are not available for purchase.",
+      "title": "Pricing — BPM Changer",
+      "description": "Compare Free, Pro and Pro+ for BPM Finder and BPM Changer. Pro starts at USD 4.99 for your first month, then USD 9.90/month; Pro+ is USD 19.90/month.",
       "index": false,
       "canonical": "https://bpmchanger.com/pricing",
-      "navLabel": "Pricing preview"
+      "navLabel": "Pricing"
     },
     {
       "path": "/account",
@@ -229,7 +229,7 @@
       "href": "/bpm-finder"
     },
     {
-      "label": "Pricing preview",
+      "label": "Pricing",
       "href": "/pricing"
     }
   ],
