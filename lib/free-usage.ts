@@ -9,6 +9,13 @@ export async function fileLimits():Promise<FileLimits>{
  const r=await fetch('/api/auth/me',{cache:'no-store'});if(!r.ok)throw new Error('Account limits are temporarily unavailable. Please retry.');
  const data=await r.json();return data.signedIn?data.access.limits:{maxBytes:FREE_MAX_BYTES,maxSeconds:FREE_MAX_SECONDS};
 }
+// Early UX check only; reservation below remains the authoritative atomic guard.
+export async function checkAllowance(tool:Tool):Promise<void>{
+ const r=await fetch('/api/auth/me',{cache:'no-store'});if(!r.ok)throw new Error('Could not check your allowance. Please retry.');
+ const me=await r.json();
+ if(me.signedIn){if((me.access.usage[tool]||0)>=me.access.limits[tool])throw new FreeLimitError('Your '+(tool==='finder'?'BPM Finder':'BPM Changer')+' allowance is used.');}
+ else await update(tool,state=>{if(state.used>=1)throw new FreeLimitError('Your free '+(tool==='finder'?'BPM Finder':'BPM Changer')+' use is finished for today.');});
+}
 export async function reserveFreeUse(tool: Tool,file:{bytes:number;seconds:number}): Promise<Reservation> {
  const me=await fetch('/api/auth/me',{cache:'no-store'});if(!me.ok)throw new Error('Could not verify your allowance. Please retry.');
  const account=await me.json();
