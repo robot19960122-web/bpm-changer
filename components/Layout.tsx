@@ -73,7 +73,7 @@ const MARKDOWN_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 /** Link targets copy may carry: site-relative, http(s), mailto; anything else (javascript:, data:) stays plain text. */
 const SAFE_HREF = /^(?:[/#?]|https?:\/\/|mailto:)/i;
 
-/** Copy as the plan wrote it: its markdown links ([Write to us](/contact/)) are links; anything not a string passes through. */
+/** Copy as the plan wrote it: its markdown links ([Write to us](/contact)) are links; anything not a string passes through. */
 export function inline(node: ReactNode): ReactNode {
   if (typeof node !== "string" || !node.includes("](")) return node;
   const parts: ReactNode[] = [];

@@ -1,5 +1,8 @@
 "use client";
 
+import UpgradeNotice from './UpgradeNotice';
+import {FREE_MAX_BYTES,FREE_MAX_SECONDS,reserveFreeUse,FreeLimitError,type Reservation} from '@/lib/free-usage';
+import { takeAudioTransfer } from '@/lib/audio-handoff';
 import { useEffect, useRef, useState } from 'react';
 import { ToolFrame, PrimaryAction } from '@/components/Layout';
 import { formatMessage, type UiStrings } from '@/lib/ui-strings';
@@ -9,6 +12,8 @@ type Result = { url: string; seconds: number; original: number; target: number; 
 const duration = (seconds: number) => { const n = Math.round(seconds || 0); return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`; };
 
 export function TempoTool({ t }: { t: UiStrings }) {
+  const [limited,setLimited]=useState(false);
+  const reservation=useRef<Reservation|null>(null);
   const [source, setSource] = useState<Source>();
   const [result, setResult] = useState<Result>();
   const [original, setOriginal] = useState('');
@@ -30,12 +35,24 @@ export function TempoTool({ t }: { t: UiStrings }) {
   const worker = useRef<Worker | null>(null);
   const generation = useRef(0);
   const urls = useRef({source: '', result: ''});
-  useEffect(() => () => { generation.current++; worker.current?.terminate(); Object.values(urls.current).forEach(url => URL.revokeObjectURL(url)); }, []);
+  useEffect(() => {
+    const url=new URL(window.location.href);const id=url.searchParams.get('audioTransfer');
+    if (!id) return;
+    url.searchParams.delete('audioTransfer');window.history.replaceState(null,'',url.pathname+url.search+url.hash);
+    void takeAudioTransfer(id).then(async transfer=>{
+      if (!transfer) {setError('This file transfer expired. Please choose the file again.');return;}
+      // Mark both fields edited so automatic estimation cannot overwrite the carried BPM.
+      bpmEdited.current={original:true,target:true};setOriginal(String(transfer.bpm));setTarget(String(transfer.bpm));
+      await load(transfer.file);
+    }).catch(()=>setError('Could not open the transferred file. Please choose it again.'));
+  }, []);
+  useEffect(() => () => { generation.current++; worker.current?.terminate();if(reservation.current)void reservation.current().catch(()=>{}); Object.values(urls.current).forEach(url => URL.revokeObjectURL(url)); }, []);
   useEffect(() => {
     if (result && output.current && output.current.getBoundingClientRect().bottom > window.innerHeight) output.current.scrollIntoView({ block: 'nearest' });
   }, [result]);
 
   function cancel() {
+    const held=reservation.current;reservation.current=null;if(held)void held().catch(()=>{});
     generation.current++;
     worker.current?.terminate(); worker.current = null;
     setStage(undefined);
@@ -43,7 +60,7 @@ export function TempoTool({ t }: { t: UiStrings }) {
   function invalidate() {
     media.current?.pause();
     URL.revokeObjectURL(urls.current.result); urls.current.result = '';
-    setResult(undefined); setPlaying(false); setPosition(0); setCompare(false); setError('');
+    setResult(undefined); setPlaying(false); setPosition(0); setCompare(false); setError('');setLimited(false);
   }
   function clearPreviousTempos() {
     if (!source) return;
@@ -60,18 +77,19 @@ export function TempoTool({ t }: { t: UiStrings }) {
     let context: AudioContext | undefined;
     let buffer: AudioBuffer;
     try {
-      if (file.size > 100 * 1024 * 1024) throw new Error('size');
+      if (file.size > FREE_MAX_BYTES) throw new FreeLimitError('This file exceeds the free 10 MB limit.');
       if (!/\.(mp3|wav)$/i.test(file.name)) throw new Error('format');
       const bytes = await file.arrayBuffer();
       if (token !== generation.current) return;
       context = new AudioContext();
       buffer = await context.decodeAudioData(bytes);
       if (token !== generation.current) return;
+      if(buffer.duration>FREE_MAX_SECONDS)throw new FreeLimitError('This recording exceeds the free 3-minute limit.');
       if (!buffer.length || buffer.numberOfChannels > 2) throw new Error('format');
     } catch (cause) {
       if (token === generation.current) {
         setStage(undefined);
-        setError(cause instanceof Error && cause.message === 'size' ? t.toolSizeError : t.toolFileError);
+        setLimited(cause instanceof FreeLimitError);setError(cause instanceof FreeLimitError ? cause.message : t.toolFileError);
       }
       return;
     } finally { if (context) void context.close().catch(() => {}); }
@@ -117,7 +135,7 @@ export function TempoTool({ t }: { t: UiStrings }) {
   const valid = (value: string) => Number(value) >= 1 && Number(value) <= 999;
   const ratio = Number(target) / Number(original);
   const ready = Boolean(source && valid(original) && valid(target));
-  function renderTempo() {
+  async function renderTempo() {
     if (stage) return;
     if (!source) { picker.current?.click(); return; }
     if (!valid(original) || !valid(target)) {
@@ -129,10 +147,11 @@ export function TempoTool({ t }: { t: UiStrings }) {
     const token = ++generation.current;
     const fail = () => { if (token === generation.current) { cancel(); setError(t.toolRenderError); } };
     try {
+      const held=await reserveFreeUse('changer');if(token!==generation.current){await held();return;}reservation.current=held;
       const engine = new Worker('/audio/tempo-worker.mjs', { type: 'module' });
       worker.current = engine;
       engine.onerror = fail;
-      engine.onmessage = ({ data }) => {
+      engine.onmessage = async ({ data }) => {
         if (token !== generation.current) return;
         if (data.error) { fail(); return; }
         if (typeof data.progress === 'number') {
@@ -140,6 +159,7 @@ export function TempoTool({ t }: { t: UiStrings }) {
           if (data.stage === 'write') setStage('write');
         }
         if (data.wav) {
+          try{await held.commit();}catch{fail();return;}if(token!==generation.current)return;reservation.current=null;
           const url = URL.createObjectURL(new Blob([data.wav], { type: 'audio/wav' }));
           urls.current.result = url;
           setResult({ url, seconds: data.seconds, original: Number(original), target: Number(target), peaks: data.peaks });
@@ -148,7 +168,7 @@ export function TempoTool({ t }: { t: UiStrings }) {
       };
       const channels = Array.from({ length: source.buffer.numberOfChannels }, (_, index) => source.buffer.getChannelData(index).slice());
       engine.postMessage({ channels, sampleRate: source.buffer.sampleRate, ratio }, channels.map(channel => channel.buffer));
-    } catch { fail(); }
+    } catch(cause) { if(token!==generation.current)return;cancel();setLimited(cause instanceof FreeLimitError);setError(cause instanceof Error?cause.message:t.toolRenderError); }
   }
 
   function togglePlayback() {
@@ -161,6 +181,7 @@ export function TempoTool({ t }: { t: UiStrings }) {
   const stageLabel = stage === 'sample' ? t.toolExampleLoading : stage === 'read' ? t.toolRead : stage === 'analyze' ? t.toolAnalyze : stage === 'write' ? t.toolWrite : t.toolStretch;
   const pickerLabel = source ? t.toolChange : t.toolChoose;
   return <div data-capability="tempo-change" data-operation="tool-spec" data-state={phase}>
+    {limited && <UpgradeNotice/>}
     <ToolFrame id="tool" label={t.toolTitle} className="tempo-frame" input={<div className="tempo-input">
       <input ref={picker} id="audio" data-tool-input="audio" aria-label={t.toolChoose} type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" className="tempo-file-input" onChange={e => { const file = e.currentTarget.files?.[0]; e.currentTarget.value = ''; if (file) void load(file); }} />
       <div className={`tempo-drop${drag ? ' is-dragover' : ''}${source ? ' has-file' : ''}`} onDragOver={e => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)} onDrop={e => { e.preventDefault(); setDrag(false); const file = e.dataTransfer.files[0]; if (file) void load(file); }}>

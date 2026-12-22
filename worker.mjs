@@ -175,6 +175,10 @@ export default {
       }
     }
     const pathname = url.pathname;
+    if (/^\/(about|contact|privacy|terms|cookies|bpm-finder|pricing)\/$/.test(pathname)) {
+      url.pathname=pathname.slice(0,-1);
+      return Response.redirect(url.href,308);
+    }
     const response = pathname === "/api/_site/contact" ? await handleContact(request, env)
       : pathname === "/api/_site/events" ? await handleEvents(request, env)
       : await env.ASSETS.fetch(request);

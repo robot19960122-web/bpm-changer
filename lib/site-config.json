@@ -45,12 +45,12 @@
       "lastModified": "2026-12-13"
     },
     {
-      "path": "/about/",
+      "path": "/about",
       "contentKey": "about",
       "title": "About BPM Changer",
       "description": "See how BPM Changer makes a practice recording, what it leaves out, and who runs the site.",
       "index": false,
-      "canonical": "/about/",
+      "canonical": "/about",
       "navLabel": "About",
       "role": "about",
       "routeArchetype": "article_guide",
@@ -73,12 +73,12 @@
       "lastModified": "2026-12-11"
     },
     {
-      "path": "/privacy/",
+      "path": "/privacy",
       "contentKey": "privacy",
       "title": "BPM Changer Privacy",
       "description": "Learn what stays on your device when you change audio tempo and how information you send through the contact form is used.",
       "index": false,
-      "canonical": "/privacy/",
+      "canonical": "/privacy",
       "navLabel": "Privacy",
       "role": "legal",
       "routeArchetype": "legal",
@@ -101,12 +101,12 @@
       "lastModified": "2026-12-11"
     },
     {
-      "path": "/terms/",
+      "path": "/terms",
       "contentKey": "terms",
       "title": "BPM Changer Terms of Use",
       "description": "Read the terms for editing recordings, using exported audio, and checking the result before you rely on it.",
       "index": false,
-      "canonical": "/terms/",
+      "canonical": "/terms",
       "navLabel": "Terms of Use",
       "role": "legal",
       "routeArchetype": "legal",
@@ -129,12 +129,12 @@
       "lastModified": "2026-12-11"
     },
     {
-      "path": "/contact/",
+      "path": "/contact",
       "contentKey": "contact",
       "title": "BPM Changer Contact",
       "description": "Use the contact form to report a tempo or download issue, suggest an improvement, or ask about information you sent.",
       "index": false,
-      "canonical": "/contact/",
+      "canonical": "/contact",
       "navLabel": "Contact",
       "routeArchetype": "article_guide",
       "indexPolicy": "noindex",
@@ -156,12 +156,12 @@
       "lastModified": "2026-12-11"
     },
     {
-      "path": "/cookies/",
+      "path": "/cookies",
       "contentKey": "cookies",
       "title": "BPM Changer Cookie Notice",
       "description": "Learn how to check for cookies and other site data in your browser and clear them for this site.",
       "index": false,
-      "canonical": "/cookies/",
+      "canonical": "/cookies",
       "navLabel": "Cookies",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
@@ -181,6 +181,24 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/bpm-finder",
+      "contentKey": "bpm-finder",
+      "title": "BPM Finder — Find Audio Tempo Online",
+      "description": "Use BPM Finder to estimate MP3 or PCM WAV tempo locally. Free: one analysis per day, up to 10 MB and 3 minutes.",
+      "index": true,
+      "canonical": "https://bpmchanger.com/bpm-finder",
+      "navLabel": "BPM Finder"
+    },
+    {
+      "path": "/pricing",
+      "contentKey": "pricing",
+      "title": "Pricing Preview — BPM Changer",
+      "description": "A draft of possible BPM Changer plans. Paid plans are not available for purchase.",
+      "index": false,
+      "canonical": "https://bpmchanger.com/pricing",
+      "navLabel": "Pricing preview"
     }
   ],
   "nav": [
@@ -190,11 +208,19 @@
     },
     {
       "label": "About",
-      "href": "/about/"
+      "href": "/about"
     },
     {
       "label": "Contact",
-      "href": "/contact/"
+      "href": "/contact"
+    },
+    {
+      "label": "BPM Finder",
+      "href": "/bpm-finder"
+    },
+    {
+      "label": "Pricing preview",
+      "href": "/pricing"
     }
   ],
   "navGroups": [],
@@ -789,11 +815,11 @@
         },
         {
           "label": "About",
-          "href": "/about/"
+          "href": "/about"
         },
         {
           "label": "Contact",
-          "href": "/contact/"
+          "href": "/contact"
         }
       ]
     },
@@ -802,15 +828,15 @@
       "links": [
         {
           "label": "Privacy Policy",
-          "href": "/privacy/"
+          "href": "/privacy"
         },
         {
           "label": "Terms of Service",
-          "href": "/terms/"
+          "href": "/terms"
         },
         {
           "label": "Cookie Policy",
-          "href": "/cookies/"
+          "href": "/cookies"
         }
       ]
     }

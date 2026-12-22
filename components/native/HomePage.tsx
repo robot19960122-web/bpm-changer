@@ -1,3 +1,4 @@
+import PlanCards from './PlanCards';
 import { Closing, Faq, HeroTool, inline, Section } from '@/components/Layout';
 import { SiteFooter, SiteHeader } from '@/components/site/SiteChrome';
 import { uiStringsFor } from '@/lib/ui-strings';
@@ -20,9 +21,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         return <Section key={section.id} id={section.id === 'tool' ? 'tempo-guide' : section.id} title={section.title} lead={section.body} band={section.id === 'pace-examples'}>
           {entries && (section.steps ? <ol className="home-notes">{entries.map((entry) => <li key={entry.title}><h3>{entry.title}</h3><p>{inline(entry.body)}</p></li>)}</ol> : <div className="home-notes">{entries.map((entry: { title: string; body: string; details?: string[] }) => <div key={entry.title}><h3>{entry.title}</h3><p>{inline(entry.body)}</p>{entry.details?.map((detail) => <p key={detail}>{inline(detail)}</p>)}</div>)}</div>)}
           {table && <div className="comparison-table"><table><caption>{table.caption}</caption><thead><tr>{table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead><tbody>{table.rows.map((row, index) => <tr key={index}>{row.cells.map((cell, column) => <td key={column}>{column === 0 && row.sourceUrl ? <a href={row.sourceUrl}>{cell}</a> : cell}</td>)}</tr>)}</tbody></table>{table.lastCheckedAt && <p>{t.homeChecked} <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time></p>}</div>}
-          {section.id === 'site-details' && content.faq?.length ? <Faq items={content.faq} /> : null}
+
         </Section>;
       })}
+      <Section id="plans" title="Choose your processing allowance" lead="Free: one use of each tool per day, up to 10 MB and 3 minutes per file. Paid plans are a preview; checkout is not active."><PlanCards/></Section>
+      <Section id="faq" title="BPM Changer questions"><Faq items={content.faq ?? []}/></Section>
     </main>
     <SiteFooter config={config} />
   </>;

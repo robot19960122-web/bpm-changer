@@ -18,7 +18,7 @@
     {
       "id": "ask-about-your-data",
       "title": "Ask about your data",
-      "body": "For a privacy or deletion request about a previous message, give its approximate date and use the same reply address. See the [privacy notice](/privacy/) for what the site receives."
+      "body": "For a privacy or deletion request about a previous message, give its approximate date and use the same reply address. See the [privacy notice](/privacy) for what the site receives."
     },
     {
       "id": "support-scope",
@@ -30,6 +30,6 @@
     "@context": "https://schema.org",
     "@type": "ContactPage",
     "name": "Contact",
-    "url": "https://site.example/contact/"
+    "url": "https://site.example/contact"
   }
 }

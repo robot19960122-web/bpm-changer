@@ -2,7 +2,7 @@
   "title": "BPM Changer — Free Online Tempo Changer",
   "description": "Use BPM Changer for free to set a new tempo, hear it in the original key, and save a WAV without uploading your audio.",
   "h1": "BPM Changer",
-  "heroText": "BPM Changer lets you change the tempo of an audio file for free, with no account.",
+  "heroText": "Change audio tempo while keeping the original pitch. Free: one result per day, up to 10 MB and 3 minutes per file.",
   "toolSummary": "Use this BPM changer online for free without signing up to set a target BPM, preview the new tempo at the original pitch, and download a PCM WAV file.",
   "ctas": [],
   "sections": [
@@ -117,7 +117,7 @@
     {
       "id": "site-details",
       "title": "Who runs this tool",
-      "body": "This is an independent site run by its owner. Read [about the tool](/about/), see the [privacy policy](/privacy/) and [cookie notice](/cookies/), or check the [terms for using recordings](/terms/)."
+      "body": "This is an independent site run by its owner. Read [about the tool](/about), see the [privacy policy](/privacy) and [cookie notice](/cookies), or check the [terms for using recordings](/terms)."
     },
     {
       "id": "start",
@@ -139,7 +139,86 @@
           "price": 0,
           "priceCurrency": "USD"
         }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What can I do for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Create one BPM Changer result per UTC day using an MP3 or PCM WAV up to 10 MB and three minutes. BPM Finder has a separate daily allowance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does changing tempo change the key?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool preserves pitch while adjusting tempo. Large changes can introduce artifacts, so preview before downloading."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use my Finder result here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Choose Change tempo in Finder to carry your file and BPM into Changer without re-selection."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my file exceeds a limit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool explains the limit and links to proposed plans. Paid checkout and larger paid allowances are not active yet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do failed tasks count?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Failed, canceled or rejected processing does not use the local daily allowance. Replaying or downloading an existing result does not use another processing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does audio leave my device?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Audio processing stays in the browser. Website analytics and contact requests are separate; see the privacy policy."
+            }
+          }
+        ]
       }
     ]
-  }
+  },
+  "faq": [
+    {
+      "question": "What can I do for free?",
+      "answer": "Create one BPM Changer result per UTC day using an MP3 or PCM WAV up to 10 MB and three minutes. BPM Finder has a separate daily allowance."
+    },
+    {
+      "question": "Does changing tempo change the key?",
+      "answer": "The tool preserves pitch while adjusting tempo. Large changes can introduce artifacts, so preview before downloading."
+    },
+    {
+      "question": "Can I use my Finder result here?",
+      "answer": "Yes. Choose Change tempo in Finder to carry your file and BPM into Changer without re-selection."
+    },
+    {
+      "question": "What if my file exceeds a limit?",
+      "answer": "The tool explains the limit and links to proposed plans. Paid checkout and larger paid allowances are not active yet."
+    },
+    {
+      "question": "Do failed tasks count?",
+      "answer": "Failed, canceled or rejected processing does not use the local daily allowance. Replaying or downloading an existing result does not use another processing."
+    },
+    {
+      "question": "Does audio leave my device?",
+      "answer": "Audio processing stays in the browser. Website analytics and contact requests are separate; see the privacy policy."
+    }
+  ]
 }

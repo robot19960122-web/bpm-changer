@@ -8,7 +8,7 @@
     {
       "id": "data-categories",
       "title": "Data Categories",
-      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted. Functional browser storage also holds daily tool usage and, when requested, a temporary audio transfer between tools; see Retention below."
     },
     {
       "id": "processors",
@@ -18,7 +18,7 @@
     {
       "id": "retention",
       "title": "Retention",
-      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it. When that period ends, the data is deleted."
+      "body": "Audio decoding and processing run on your device. The tool uses browser localStorage for daily usage counts and short-lived processing reservations. Counts reset on the next tool use on a new UTC day; old keys can remain until overwritten or cleared. Reservations stop blocking new work after ten minutes. When you choose Change tempo in Finder, a file and its BPM are saved in local IndexedDB with a one-use reference valid for ten minutes. Reading the reference deletes it. Unused expired transfers are removed on a later transfer save; validity expiry does not itself erase stored file bytes. Clear this site’s browser data to remove these local records. Audio is not uploaded for these operations."
     },
     {
       "id": "rights-contact",
@@ -40,6 +40,6 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Privacy Policy",
-    "dateModified": "2026-12-11"
+    "dateModified": "2026-12-22"
   }
 }

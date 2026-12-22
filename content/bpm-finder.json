@@ -1,0 +1,158 @@
+{
+  "title": "BPM Finder — Find Audio Tempo Online",
+  "description": "Use BPM Finder to estimate MP3 or PCM WAV tempo locally. Free: one analysis per day, up to 10 MB and 3 minutes.",
+  "h1": "BPM Finder",
+  "heroText": "Use BPM Finder to estimate your recording’s tempo on your device. Free: one analysis per day, up to 10 MB and 3 minutes.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "finder-definition",
+      "title": "What is a BPM Finder?",
+      "body": "A BPM Finder estimates beats per minute: the repeating pulse of a recording. Use the number as a starting point for practice, then listen and count the beat yourself. A BPM Finder does not identify musical key, separate instruments or guarantee a tempo map."
+    },
+    {
+      "id": "finder-workflow",
+      "title": "From recording to practice",
+      "body": "Start with a complete recording that has a clear rhythm. The tempo tool keeps audio on your device throughout analysis.",
+      "items": [
+        {
+          "title": "Choose your audio",
+          "body": "Open an MP3 or PCM WAV in the tempo tool. Mono and stereo work; the free limit is 10 MB and three minutes. A recording needs at least five seconds of sound."
+        },
+        {
+          "title": "Confirm the pulse",
+          "body": "Compare the tempo tool result with a steady part of the music. If you hear 80 beats while the display says 160, you may be counting the same pulse in half-time."
+        },
+        {
+          "title": "Carry it into Changer",
+          "body": "After the tempo tool finishes, choose Change tempo. Your file and estimated BPM move into BPM Changer automatically. Correct the starting BPM if needed, then choose a comfortable target pace."
+        }
+      ]
+    },
+    {
+      "id": "finder-limits",
+      "title": "Understand the result",
+      "body": "The tempo tool examines up to the first 90 seconds. A quiet introduction or changing tempo can affect the estimate. The tempo tool shows a retry message when the signal is too uncertain.",
+      "items": [
+        {
+          "title": "Free file limits",
+          "body": "The free tempo tool accepts up to 10 MB and three minutes, with one successful analysis per UTC day. Both file size and duration must fit."
+        },
+        {
+          "title": "Count what succeeds",
+          "body": "A successful tempo tool result uses one analysis. Failed or canceled analysis does not use an allowance. Generating a tempo result uses the separate Changer allowance."
+        },
+        {
+          "title": "Choose a useful source",
+          "body": "A tempo tool works best on a consistent drum or bass pattern. For a long quiet opening, prepare a shorter excerpt in your usual editor before trying again."
+        }
+      ]
+    },
+    {
+      "id": "finder-examples",
+      "title": "Turn an estimate into a practice pace",
+      "body": "If the tempo tool estimates 120 BPM, a target of 96 BPM plays at 0.8 times the original speed. A three-minute source then lasts about three minutes and 45 seconds. The tempo tool does not modify the audio; Changer creates the adjusted WAV."
+    },
+    {
+      "id": "finder-privacy",
+      "title": "Your audio stays local",
+      "body": "The tempo tool reads and decodes your file in the browser. Transfer to Changer uses a one-use local reference valid for ten minutes. Your audio is not placed in the URL. Website analytics and non-audio requests follow the privacy policy."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How accurate is BPM Finder?",
+      "answer": "BPM Finder returns an estimate, not a guaranteed tempo. Compare half or double time, especially for changing rhythms."
+    },
+    {
+      "question": "Which files can BPM Finder open?",
+      "answer": "BPM Finder accepts mono or stereo MP3 and PCM WAV. Free files can be up to 10 MB and three minutes, with a minimum duration of five seconds."
+    },
+    {
+      "question": "Does BPM Finder upload music?",
+      "answer": "No. BPM Finder analyzes audio on your device. Transfer to Changer uses local browser storage, not a server upload."
+    },
+    {
+      "question": "What happens after the free analysis?",
+      "answer": "After one successful BPM Finder analysis per UTC day, an upgrade notice links to the proposed plans. Paid checkout is not active."
+    },
+    {
+      "question": "Can I change the detected tempo?",
+      "answer": "Choose Change tempo after the BPM Finder result. The file and BPM open in Changer; correct the starting BPM before generating a new result."
+    },
+    {
+      "question": "What if BPM Finder cannot detect a beat?",
+      "answer": "Try a clearer regular rhythm. BPM Finder does not deduct a local allowance for failed or canceled analysis."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "BPM Finder",
+        "url": "https://bpmchanger.com/bpm-finder",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How accurate is BPM Finder?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BPM Finder returns an estimate, not a guaranteed tempo. Compare half or double time, especially for changing rhythms."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which files can BPM Finder open?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BPM Finder accepts mono or stereo MP3 and PCM WAV. Free files can be up to 10 MB and three minutes, with a minimum duration of five seconds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does BPM Finder upload music?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. BPM Finder analyzes audio on your device. Transfer to Changer uses local browser storage, not a server upload."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens after the free analysis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "After one successful BPM Finder analysis per UTC day, an upgrade notice links to the proposed plans. Paid checkout is not active."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I change the detected tempo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Choose Change tempo after the BPM Finder result. The file and BPM open in Changer; correct the starting BPM before generating a new result."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if BPM Finder cannot detect a beat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Try a clearer regular rhythm. BPM Finder does not deduct a local allowance for failed or canceled analysis."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
