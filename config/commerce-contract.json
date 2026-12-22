@@ -1,7 +1,7 @@
 {
   "site": "bpmchanger.com",
-  "status": "live_and_sandbox_catalogs_created_payment_runtime_not_enabled",
-  "billingEnabled": false,
+  "status": "live_billing_enabled_after_sandbox_fulfillment_verification",
+  "billingEnabled": true,
   "currency": "usd",
   "pro": {
     "monthlyCents": 990,

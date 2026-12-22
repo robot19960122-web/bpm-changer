@@ -24,7 +24,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 
         </Section>;
       })}
-      <Section id="plans" title="Choose your processing allowance" lead="Free: one use of each tool per day, up to 10 MB and 3 minutes per file. Paid plans are a preview; checkout is not active."><PlanCards/></Section>
+      <Section id="plans" title="Choose your processing allowance" lead="Free: one use of each tool per day, up to 10 MB and 3 minutes per file. Choose Pro or Pro+ for larger files and monthly allowances."><PlanCards/></Section>
       <Section id="faq" title="BPM Changer questions"><Faq items={content.faq ?? []}/></Section>
     </main>
     <SiteFooter config={config} />

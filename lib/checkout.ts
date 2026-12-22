@@ -7,7 +7,7 @@ export async function startCheckout(plan:PaidPlan){
  const r=await fetch('/api/billing/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan})});
  const data=await r.json();
  if(r.status===401){window.dispatchEvent(new Event('bpm-sign-in'));return;}
- if(!r.ok){if(data.accountUrl){sessionStorage.removeItem(KEY);window.location.assign('/account');return;}throw new Error(data.error==='checkout_plan_pending'?'Your previous checkout is still being prepared. Please retry in a moment.':'Checkout is temporarily unavailable. Please try again.');}
+ if(!r.ok){if(data.accountUrl){sessionStorage.removeItem(KEY);window.location.assign('/account?billing='+encodeURIComponent(data.error));return;}throw new Error(data.error==='checkout_plan_pending'?'Your previous checkout is still being prepared. Please retry in a moment.':data.error==='checkout_needs_review'?'Your earlier checkout needs review. Contact support@bpmchanger.com before trying again.':'Checkout is temporarily unavailable. Please try again.');}
  if(data.plan!==plan)throw new Error('The selected plan changed. Please choose your plan again.');
  const url=new URL(data.url);if(url.protocol!=='https:'||url.hostname!=='checkout.stripe.com')throw new Error('Could not open secure checkout.');
  sessionStorage.removeItem(KEY);window.location.assign(url.href);
