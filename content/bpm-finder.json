@@ -17,7 +17,7 @@
       "items": [
         {
           "title": "Choose your audio",
-          "body": "Open an MP3 or PCM WAV in the tempo tool. Mono and stereo work; the free limit is 10 MB and three minutes. A recording needs at least five seconds of sound."
+          "body": "Open an MP3 or PCM WAV in the tempo tool. Mono and stereo work; the free limit is 10 MB and three minutes. A recording needs at least five seconds of sound. If you’re choosing audio from Ableton Live, see how to [find the original bpm of an ableton live clip](/ableton-find-bpm-of-clip) so you can check the source recording rather than a warped export."
         },
         {
           "title": "Confirm the pulse",
