@@ -20,5 +20,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: normalizeRoutePath(route.path) === "/" ? "weekly" as const : "monthly" as const,
       priority: normalizeRoutePath(route.path) === "/" ? 0.8 : 0.6,
     })));
-  return [...primary, ...locales];
+  const entries = [...primary, ...locales];
+  // This guide has its own static page and is not registered in the catch-all.
+  const guideUrl = absoluteSiteUrl("/ableton-find-bpm-of-clip");
+  if (!entries.some((entry) => entry.url === guideUrl)) {
+    entries.push({ url: guideUrl, lastModified: "2026-12-23", changeFrequency: "monthly", priority: 0.7 });
+  }
+  return entries;
 }
