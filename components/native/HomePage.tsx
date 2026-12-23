@@ -9,7 +9,13 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   return <>
     <SiteHeader config={config} />
-    <main id="main-content" tabIndex={-1}>
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="[&>.ss-hero]:gap-3! [&>.ss-hero]:pt-6! sm:[&>.ss-hero]:pt-8! [&>.ss-hero>.ss-hero-intro]:mb-0!
+        max-sm:[&_.tempo-drop:not(.has-file):has(>.tempo-secondary)]:min-h-48! max-sm:[&_.tempo-drop:not(.has-file):has(>.tempo-secondary)]:gap-3! max-sm:[&_.tempo-drop:not(.has-file):has(>.tempo-secondary)]:py-4!
+        max-[360px]:[body:has(&)_.ss-header-row]:gap-2! max-[360px]:[body:has(&)_.ss-header-row_.site-brand]:min-w-0! max-[360px]:[body:has(&)_.ss-header-row_.site-brand]:shrink!"
+    >
       <HeroTool title={content.h1} intro={content.heroText}>
         <TempoTool t={t} />
         {'toolSummary' in content && typeof content.toolSummary === 'string' && <p>{content.toolSummary}</p>}
