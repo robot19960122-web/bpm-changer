@@ -26,5 +26,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (!entries.some((entry) => entry.url === guideUrl)) {
     entries.push({ url: guideUrl, lastModified: "2026-12-23", changeFrequency: "monthly", priority: 0.7 });
   }
+  const flStudioGuideUrl = absoluteSiteUrl("/auto-detect-bpm-fl-studio");
+  if (!entries.some((entry) => entry.url === flStudioGuideUrl)) {
+    entries.push({ url: flStudioGuideUrl, lastModified: "2026-12-24", changeFrequency: "monthly", priority: 0.7 });
+  }
   return entries;
 }
