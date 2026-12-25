@@ -21,7 +21,7 @@
         },
         {
           "title": "Confirm the pulse",
-          "body": "Compare the tempo tool result with a steady part of the music. If you hear 80 beats while the display says 160, you may be counting the same pulse in half-time."
+          "body": "Compare the tempo tool result with a steady part of the music. If you tap at 80 BPM but the tool shows 160 BPM, [check for half-time by counting bars](/auto-detect-bpm-fl-studio)."
         },
         {
           "title": "Carry it into Changer",
