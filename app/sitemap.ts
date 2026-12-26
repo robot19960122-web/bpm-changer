@@ -30,5 +30,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (!entries.some((entry) => entry.url === flStudioGuideUrl)) {
     entries.push({ url: flStudioGuideUrl, lastModified: "2026-12-24", changeFrequency: "monthly", priority: 0.7 });
   }
+  const tapCalculatorUrl = absoluteSiteUrl("/bpm-calculator-by-tapping");
+  if (!entries.some((entry) => entry.url === tapCalculatorUrl)) {
+    entries.push({ url: tapCalculatorUrl, lastModified: "2026-12-26", changeFrequency: "monthly", priority: 0.7 });
+  }
   return entries;
 }

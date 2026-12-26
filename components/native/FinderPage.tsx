@@ -11,6 +11,7 @@ export default function FinderPage({content,config}:NativeRouteProps) {
  ><section className="finder-hero ss-container w-full! pt-6! sm:pt-8! max-sm:[&_.tempo-drop:has(>.tempo-secondary)]:min-h-48! max-sm:[&_.tempo-drop:has(>.tempo-secondary)]:gap-3! max-sm:[&_.tempo-drop:has(>.tempo-secondary)]:py-4!">
    <h1 className="mb-3!">{content.h1}</h1>
    <BpmFinder/>
+   <p className="mt-4 mb-0!">Listening to live music or playing it on another device? <a href="/bpm-calculator-by-tapping">Tap the beat to find BPM</a> without an audio file.</p>
    <p className="ss-lead mt-4 mb-0!">{content.heroText}</p>
  </section>{content.sections.map(section=><Section key={section.id} id={section.id} title={section.title} lead={section.body} band={section.id==='finder-limits'}>{section.items && <div className="home-notes">{section.items.map(item=><article key={item.title}><h3>{item.title}</h3><p>{inline(item.body)}</p></article>)}</div>}</Section>)}<Section id="plans" title="Find your practice plan" lead="Use the free BPM Finder once per day, or choose Pro and Pro+ for larger monthly allowances."><PlanCards/></Section><Section id="faq" title="BPM Finder questions"><Faq items={content.faq ?? []}/></Section></main><SiteFooter config={config}/></>;
 }
