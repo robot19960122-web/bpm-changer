@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { beatsPerMinute } from "@/lib/tempo-math";
 import styles from "./guide.module.css";
 
 const fields = [
@@ -33,7 +34,7 @@ export default function TempoExample() {
   const elapsed = Number(values.seconds);
   const candidate = Number(values.candidate);
   const half = candidate / 2;
-  const measured = (beats * 60) / elapsed;
+  const measured = beatsPerMinute(beats, elapsed);
   const originalDuration = (beats * 60) / candidate;
   const halfDuration = (beats * 60) / half;
   const originalDifference = elapsed - originalDuration;
