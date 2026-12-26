@@ -82,7 +82,7 @@ export default function TempoExample() {
       </div>
       <div className={styles.notes}>
         <p>Expected time is beats × 60 ÷ candidate BPM. The difference is elapsed time minus expected time: negative means the last downbeat arrived early, positive means it arrived late, assuming the bar count and starting downbeat are right.</p>
-        <p><strong>Try a variation:</strong> Keep 8 bars, 4 beats per bar, and a candidate of 120 BPM, but enter 32 seconds. The measured tempo becomes 60 BPM. The 120 BPM grid would end those eight bars 16 seconds early. Verify that you actually hear eight bars, not sixteen, before choosing 60.</p>
+        <p><strong>Try a variation:</strong> Keep 8 bars, 4 beats per bar, and a candidate of 120 BPM, but enter 32 seconds. The measured tempo becomes 60 BPM. The 120 BPM grid would end those eight bars 16 seconds early. Verify that you actually hear eight bars, not sixteen, before choosing 60. For a quick comparison, <a href="/bpm-calculator-by-tapping">tap along to check the bpm</a>.</p>
         <p><a href="/bpm-finder">Estimate BPM from your original file with BPM Finder</a>, then compare that estimate with what you count.</p>
       </div>
     </div>
