@@ -2,49 +2,28 @@
   "title": "BPM Changer — Free Online Tempo Changer",
   "description": "Use BPM Changer for free to set a new tempo, hear it in the original key, and save a WAV without uploading your audio.",
   "h1": "BPM Changer",
-  "heroText": "BPM Changer lets you change the tempo of an audio file for free, with no account. Your recording stays on your device, from the first listen to the finished download.",
+  "heroText": "Free: one result per day, up to 10 MB and 3 minutes per file.",
+  "toolSummary": "Use this BPM changer online for free without signing up to set a target BPM, preview the new tempo at the original pitch, and download a PCM WAV file.",
   "ctas": [],
   "sections": [
     {
       "id": "tool",
-      "title": "Tempo, not tuning",
-      "body": "Tempo is measured in beats per minute. Changing tempo moves the beats closer together or farther apart; keeping pitch steady lets you play the same notes at the new speed without retuning.",
-      "table": {
-        "caption": "When another workflow fits",
-        "columns": [
-          "Tool",
-          "How it works"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Audioalter",
-              "Submit the recording for processing before download."
-            ],
-            "status": "working",
-            "recordKey": "audioalter-tempo",
-            "evidenceRefs": [
-              "ev_046"
-            ],
-            "observedAt": "2026-12-11",
-            "sourceUrl": "https://audioalter.com/tempo"
-          },
-          {
-            "cells": [
-              "Audacity",
-              "Apply Change Tempo to a selection in a desktop editor when only part of a recording needs a new pace."
-            ],
-            "status": "working",
-            "recordKey": "audacity-change-tempo",
-            "evidenceRefs": [
-              "ev_034"
-            ],
-            "observedAt": "2026-12-11",
-            "sourceUrl": "https://manual.audacityteam.org/man/change_tempo.html"
-          }
-        ],
-        "lastCheckedAt": "2026-12-11"
-      }
+      "title": "Will I need to retune if I speed up the backing track?",
+      "body": "No. If your instrument is already in tune and the track’s pitch is preserved, you don’t need to retune. Choose a backing track from your device, then play the original file in your usual player and match a sustained note on your instrument. Check Original BPM, set Target BPM higher, then generate and play the preview. Match that same sustained note again on your instrument.",
+      "items": [
+        {
+          "title": "Which setting matches your metronome?",
+          "body": "Check Original BPM against the recording’s tempo. Enter your practice metronome reading in Target BPM."
+        },
+        {
+          "title": "Set a target BPM or a speed percentage",
+          "body": "For the same track, changing 120 BPM to 96 BPM is equivalent to setting 80% speed: 96 ÷ 120 = 0.8. That’s 80% of the original speed, or 20% slower, not an 80% reduction. This bpm changer takes BPM rather than a speed percentage, so enter 120 as the Original BPM and 96 as the Target BPM."
+        },
+        {
+          "title": "When you only need to change one section",
+          "body": "The homepage tool changes the whole file you open, and its playback slider only moves the playhead. To practise just one passage, select its start and end in an audio editor, export the selection as a PCM WAV, then open that excerpt here. If the passage needs to stay within the full recording and the rest must remain unchanged, apply the tempo change to the selection in the editor instead."
+        }
+      ]
     },
     {
       "id": "workflow",
@@ -57,7 +36,7 @@
         },
         {
           "title": "Pick a pace you can follow",
-          "body": "Set your target BPM and listen to the tempo preview. Play along with the hardest phrase. Can you land the last note cleanly before the next phrase starts?"
+          "body": "Check that Original BPM matches your backing track, say 100 BPM. Use this online BPM changer to set the entire track to 80 BPM, then generate and listen to the preview as you play along with a tricky phrase. Repeat at 85 BPM with the same phrase. If you can stay on the beat at 80 BPM but lose it at 85 BPM, choose 80 BPM as your practice target."
         },
         {
           "title": "Save the take you heard",
@@ -98,8 +77,25 @@
           "body": "Open the WAV you exported from the tempo changer in a separate player that supports seamless looping. Play it twice through (about 40 seconds in all). Line up a 96 BPM metronome with the first beat. Does the first beat of the second pass land on the click? If not, check both ends of the file for extra silence or a cut-off beat first."
         },
         {
-          "title": "Speed up from 100 to 125",
-          "body": "That’s 1.25 times the original speed. A two-minute track will run for about one minute and 36 seconds. If you’re building speed gradually, pick the next pace you can play cleanly rather than jumping straight to performance tempo."
+          "title": "Fit a minute of music into 48 seconds",
+          "body": "To fit 60 seconds of music at 100 BPM into 48 seconds, enter 125 BPM as the target tempo.",
+          "details": [
+            "Target BPM = Original BPM × original duration ÷ target duration",
+            "100 × 60 ÷ 48 = 125",
+            "Original BPM: 100",
+            "Target BPM: 125",
+            "60 × 100 ÷ 125 = 48 seconds",
+            "With this bpm changer online, 48 seconds is the estimated duration of the whole track after speeding it up. The tool does not trim the ending."
+          ]
+        },
+        {
+          "title": "What BPM should I enter for 0.75× speed?",
+          "body": "For a track at 112 BPM, enter 84 BPM to play it at three-quarters of its original speed. This audio speed changer takes a target BPM rather than a speed percentage, so multiply the original BPM by the speed multiplier before entering it in the tempo changer.",
+          "details": [
+            "Target BPM = Original BPM × speed multiplier",
+            "112 × 0.75 = 84",
+            "In the bpm changer above, use the file picker to open a local MP3 or PCM WAV. Check that Original BPM is 112 and correct the estimate if needed. Enter 84 in Target BPM, generate the preview, then press Play to hear the slower track at its original pitch."
+          ]
         }
       ]
     },
@@ -121,7 +117,7 @@
     {
       "id": "site-details",
       "title": "Who runs this tool",
-      "body": "This is an independent site run by its owner. Read [about the tool](/about/), see the [privacy policy](/privacy/) and [cookie notice](/cookies/), or check the [terms for using recordings](/terms/)."
+      "body": "This is an independent site run by its owner. Read [about the tool](/about), see the [privacy policy](/privacy) and [cookie notice](/cookies), or check the [terms for using recordings](/terms)."
     },
     {
       "id": "start",
@@ -143,7 +139,86 @@
           "price": 0,
           "priceCurrency": "USD"
         }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What can I do for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Create one BPM Changer result per UTC day using an MP3 or PCM WAV up to 10 MB and three minutes. BPM Finder has a separate daily allowance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does changing tempo change the key?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool preserves pitch while adjusting tempo. Large changes can introduce artifacts, so preview before downloading."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use my Finder result here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Choose Change tempo in Finder to carry your file and BPM into Changer without re-selection."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my file exceeds a limit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The BPM Changer explains the limit and links to Pro plans. Sign in to subscribe for larger files, longer recordings and monthly processing allowances."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do failed tasks count?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Failed, canceled or rejected processing does not consume a processing allowance. Replaying or downloading an existing result does not use another processing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does audio leave my device?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Audio processing stays in the browser. Website analytics and contact requests are separate; see the privacy policy."
+            }
+          }
+        ]
       }
     ]
-  }
+  },
+  "faq": [
+    {
+      "question": "What can I do for free?",
+      "answer": "Create one BPM Changer result per UTC day using an MP3 or PCM WAV up to 10 MB and three minutes. BPM Finder has a separate daily allowance."
+    },
+    {
+      "question": "Does changing tempo change the key?",
+      "answer": "The tool preserves pitch while adjusting tempo. Large changes can introduce artifacts, so preview before downloading."
+    },
+    {
+      "question": "Can I use my Finder result here?",
+      "answer": "Yes. Choose Change tempo in Finder to carry your file and BPM into Changer without re-selection."
+    },
+    {
+      "question": "What if my file exceeds a limit?",
+      "answer": "The BPM Changer explains the limit and links to Pro plans. Sign in to subscribe for larger files, longer recordings and monthly processing allowances."
+    },
+    {
+      "question": "Do failed tasks count?",
+      "answer": "Failed, canceled or rejected processing does not consume a processing allowance. Replaying or downloading an existing result does not use another processing."
+    },
+    {
+      "question": "Does audio leave my device?",
+      "answer": "Audio processing stays in the browser. Website analytics and contact requests are separate; see the privacy policy."
+    }
+  ]
 }

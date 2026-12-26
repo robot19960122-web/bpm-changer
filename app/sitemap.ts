@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const primary: MetadataRoute.Sitemap = siteConfig.routes.filter((route) => route.index !== false).map((route) => ({
-    url: absoluteSiteUrl(route.path === "/" ? "/" : route.path),
+    url: absoluteSiteUrl(normalizeRoutePath(route.path)),
     // The page's own last content change (written when its words are), never the build time.
     ...(route.lastModified ? { lastModified: route.lastModified } : {}),
     changeFrequency: route.path === "/" ? "weekly" : "monthly",
@@ -15,10 +15,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // a site without locales contributes nothing here.
   const locales: MetadataRoute.Sitemap = (siteConfig.locales ?? []).flatMap((locale) =>
     locale.routes.filter((route) => route.index !== false).map((route) => ({
-      url: absoluteSiteUrl(localePublicPath(locale.code, route.path)),
+      url: absoluteSiteUrl(normalizeRoutePath(localePublicPath(locale.code, route.path))),
       ...(route.lastModified ? { lastModified: route.lastModified } : {}),
       changeFrequency: normalizeRoutePath(route.path) === "/" ? "weekly" as const : "monthly" as const,
       priority: normalizeRoutePath(route.path) === "/" ? 0.8 : 0.6,
     })));
-  return [...primary, ...locales];
+  const entries = [...primary, ...locales];
+  // This guide has its own static page and is not registered in the catch-all.
+  const guideUrl = absoluteSiteUrl("/ableton-find-bpm-of-clip");
+  if (!entries.some((entry) => entry.url === guideUrl)) {
+    entries.push({ url: guideUrl, lastModified: "2026-12-23", changeFrequency: "monthly", priority: 0.7 });
+  }
+  const flStudioGuideUrl = absoluteSiteUrl("/auto-detect-bpm-fl-studio");
+  if (!entries.some((entry) => entry.url === flStudioGuideUrl)) {
+    entries.push({ url: flStudioGuideUrl, lastModified: "2026-12-24", changeFrequency: "monthly", priority: 0.7 });
+  }
+  const tapCalculatorUrl = absoluteSiteUrl("/bpm-calculator-by-tapping");
+  if (!entries.some((entry) => entry.url === tapCalculatorUrl)) {
+    entries.push({ url: tapCalculatorUrl, lastModified: "2026-12-26", changeFrequency: "monthly", priority: 0.7 });
+  }
+  return entries;
 }

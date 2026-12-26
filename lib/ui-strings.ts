@@ -48,7 +48,7 @@ const primary = {
   toolEstimate: 'Original BPM is an estimate. Adjust it if you know the tempo.',
   toolBpmError: 'Enter a BPM between 1 and 999 in each field.',
   toolFileError: 'Choose a readable mono or stereo MP3 or PCM WAV file.',
-  toolSizeError: 'Choose an audio file no larger than 100 MB, or trim it first.',
+  toolSizeError: 'Choose an audio file no larger than 10 MB, or trim it first.',
   toolRenderError: 'Could not create a preview. Try a smaller tempo change or a shorter file.',
   toolPlaybackError: 'Could not play the audio. Try again or download the WAV to listen.',
   toolBpm: '{bpm} BPM',

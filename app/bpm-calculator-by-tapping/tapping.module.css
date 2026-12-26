@@ -1,0 +1,110 @@
+.page .hero {
+  padding-block: clamp(1.25rem, 3vw, 2.75rem) var(--ss-group);
+}
+
+.hint {
+  max-inline-size: var(--ss-measure);
+  margin-block: var(--space-2xs) var(--space-xs);
+  color: var(--text-muted, var(--text));
+}
+
+.calculator,
+.example {
+  display: grid;
+  gap: var(--space-2xs);
+  min-inline-size: 0;
+  max-inline-size: min(100%, 42rem);
+  padding: var(--space-s);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.calculator .tap {
+  inline-size: 100%;
+  min-block-size: clamp(4.25rem, 12vw, 7rem);
+  font-size: var(--step-2);
+  font-weight: 700;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.keys,
+.reading {
+  text-align: center;
+}
+
+.keys {
+  font-size: var(--step--1);
+}
+
+.bpm {
+  font-size: var(--step-4);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.calculator .reset {
+  justify-self: center;
+  min-block-size: var(--ss-control);
+}
+
+.example {
+  background: var(--surface-alt);
+}
+
+.example legend {
+  padding-inline: var(--space-3xs);
+  font-weight: 700;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-2xs);
+  align-items: end;
+}
+
+.fields label {
+  display: grid;
+  gap: var(--space-3xs);
+  min-inline-size: 0;
+  font-weight: 600;
+}
+
+.fields input {
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding-inline: var(--space-2xs);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.fields input[aria-invalid="true"] {
+  border-color: #7b252a;
+}
+
+.exampleResult {
+  margin: 0;
+}
+
+@media (max-width: 360px) {
+  .page :global(.ss-header-row),
+  .page :global(.ss-header-actions) {
+    gap: var(--space-2xs);
+  }
+
+  .page :global(.ss-header-row .site-brand) {
+    min-inline-size: 0;
+    flex-shrink: 1;
+  }
+
+  .page :global(.ss-header-row .site-brand img) {
+    flex: none;
+  }
+
+  .page :global(.ss-header-row .site-brand span) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
