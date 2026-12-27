@@ -2,7 +2,7 @@
   "title": "BPM Finder — Find Audio Tempo Online",
   "description": "Use BPM Finder to estimate MP3 or PCM WAV tempo locally. Free: one analysis per day, up to 10 MB and 3 minutes.",
   "h1": "BPM Finder",
-  "heroText": "Use BPM Finder to estimate your recording’s tempo on your device. Free: one analysis per day, up to 10 MB and 3 minutes.",
+  "heroText": "Choose an audio file to estimate its BPM.",
   "ctas": [],
   "sections": [
     {
