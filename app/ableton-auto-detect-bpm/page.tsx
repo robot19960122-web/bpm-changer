@@ -62,7 +62,7 @@ export default function AbletonAutoDetectBpmGuide() {
           <section className={`ss-lines inner-title ${styles.hero}`} aria-labelledby="ableton-auto-bpm-title">
             <div className="ss-container">
               <h1 id="ableton-auto-bpm-title">{title}</h1>
-              <p className={styles.hint}>Check what Live 12 does when you drag in a new recording.</p>
+              <p className={styles.hint}>Enter your beat count and timing to check the original tempo.</p>
               <TempoExample />
             </div>
           </section>
@@ -89,6 +89,7 @@ export default function AbletonAutoDetectBpmGuide() {
             <p>For a timing example, count 12 complete bars in 4/4 from the first downbeat at 0:02 to the downbeat that starts bar 13 at 0:32. That’s 48 beat intervals in 30 seconds. <strong>BPM = beat intervals × 60 ÷ elapsed seconds</strong>, so 48 × 60 ÷ 30 = <strong>96 BPM</strong>. Don’t include the pickup or stop on the last beat of bar 12.</p>
             <p>A half-time guess of 48 BPM would put the end of those 12 bars at 1:02, not 0:32. To try a double-time guess, change the candidate to 192 BPM in the calculator: the same 48 intervals would take 15 seconds, not 30. These are timing calculations, not readings from Live. Follow the accents and bar lines to decide which pulse matches your recording.</p>
             <p><a href="/bpm-finder">Check the original file with BPM Finder</a> and compare its estimate with your count. Use the unwarped recording, not a synced export. Already working with a clip in a Set? Go straight to <a href="/ableton-find-bpm-of-clip">How to Find the Original BPM of a Clip in Ableton Live</a>.</p>
+            <p>After checking the original tempo, if you want to save a separate practice copy at a different speed, you can <a href="/">set a practice tempo for the original recording</a>. Select the original audio file again on the homepage.</p>
           </Section>
         </main>
         <SiteFooter config={siteConfig} />
