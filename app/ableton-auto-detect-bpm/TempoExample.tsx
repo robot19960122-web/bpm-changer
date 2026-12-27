@@ -45,6 +45,7 @@ export default function TempoExample() {
                 min={whole ? "1" : "0"}
                 step={whole ? "1" : "any"}
                 value={values[key]}
+                required
                 aria-invalid={validInput(values[key], whole) ? undefined : true}
                 onChange={(event) => {
                   const value = event.currentTarget.value;
@@ -65,7 +66,7 @@ export default function TempoExample() {
           <p>{valid ? "These values are too large or too small to calculate reliably." : "Enter a positive whole number of beat intervals and positive numbers for elapsed seconds and candidate BPM."}</p>
         )}
       </div>
-      <p className={styles.hint}>This calculates BPM from your timing, not from an Ableton Live readout. <a href="#count-the-beats">See where to start and stop counting.</a></p>
+      <p className={styles.hint}>This is a manual check at the original speed, not Ableton Live’s automatic BPM reading. <a href="#count-the-beats">See where to start and stop counting.</a></p>
     </div>
   );
 }
