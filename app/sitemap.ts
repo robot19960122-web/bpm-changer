@@ -34,5 +34,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (!entries.some((entry) => entry.url === tapCalculatorUrl)) {
     entries.push({ url: tapCalculatorUrl, lastModified: "2026-12-26", changeFrequency: "monthly", priority: 0.7 });
   }
+  const abletonAutoDetectGuideUrl = absoluteSiteUrl("/ableton-auto-detect-bpm");
+  if (!entries.some((entry) => entry.url === abletonAutoDetectGuideUrl)) {
+    entries.push({ url: abletonAutoDetectGuideUrl, lastModified: "2026-12-27", changeFrequency: "monthly", priority: 0.7 });
+  }
   return entries;
 }
