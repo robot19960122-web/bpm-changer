@@ -2,7 +2,7 @@
   "title": "BPM Finder — Find Audio Tempo Online",
   "description": "Use BPM Finder to estimate MP3 or PCM WAV tempo locally. Free: one analysis per day, up to 10 MB and 3 minutes.",
   "h1": "BPM Finder",
-  "heroText": "Use BPM Finder to estimate your recording’s tempo on your device. Free: one analysis per day, up to 10 MB and 3 minutes.",
+  "heroText": "Choose an audio file to estimate its BPM.",
   "ctas": [],
   "sections": [
     {
@@ -17,7 +17,7 @@
       "items": [
         {
           "title": "Choose your audio",
-          "body": "Open an MP3 or PCM WAV in the tempo tool. Mono and stereo work; the free limit is 10 MB and three minutes. A recording needs at least five seconds of sound. If you’re choosing audio from Ableton Live, see how to [find the original bpm of an ableton live clip](/ableton-find-bpm-of-clip) so you can check the source recording rather than a warped export."
+          "body": "Open an MP3 or PCM WAV in the tempo tool. Mono and stereo work; the free limit is 10 MB and three minutes. A recording needs at least five seconds of sound. If you’re choosing audio from Ableton Live, see how to [find the original bpm of an ableton live clip](/ableton-find-bpm-of-clip) so you can check the source recording rather than a warped export. If Live didn’t detect the tempo when you dragged in a new recording, [troubleshoot automatic BPM detection on import](/ableton-auto-detect-bpm)."
         },
         {
           "title": "Confirm the pulse",

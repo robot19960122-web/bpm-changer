@@ -1,4 +1,4 @@
-import { absoluteSiteUrl, siteConfig } from "../../lib/site-config";
+import { absoluteSiteUrl, normalizeRoutePath, siteConfig } from "../../lib/site-config";
 import { loadPageContent } from "../../lib/content-loader";
 
 export const dynamic = "force-static";
@@ -24,6 +24,11 @@ export async function GET(): Promise<Response> {
     const description = inline(content.description || route.description || content.heroText || content.h1).slice(0, 300);
     return `- [${title}](${absoluteSiteUrl(route.path)})${description ? `: ${description}` : ""}`;
   }));
+  // The standalone English guide is exported outside the catch-all route contract.
+  const guidePath = "/ableton-auto-detect-bpm";
+  if (!routes.some((route) => normalizeRoutePath(route.path) === guidePath)) {
+    pages.push(`- [How to Auto-Detect BPM in Ableton Live](${absoluteSiteUrl(guidePath)}): New recording not auto-detecting BPM in Ableton Live 12? Check import Warp settings, retest with a fresh file, and check the estimate against counted beats.`);
+  }
   const zh = (siteConfig.language || "").toLowerCase().startsWith("zh");
   const body = [
     `# ${inline(siteConfig.brandName)}`,
