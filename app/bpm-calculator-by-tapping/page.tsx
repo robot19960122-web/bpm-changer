@@ -66,6 +66,7 @@ export default function TapBpmPage() {
             <p><strong>Half speed:</strong> Tapping every other beat gives half the BPM. If you were skipping beats, double the result or reset and tap on every beat.</p>
             <p><strong>Double speed:</strong> Tapping twice per beat gives twice the BPM. If you were tapping subdivisions, halve the result or reset and tap once per beat.</p>
             <p>To check which pulse fits, time complete bars from the first downbeat to the downbeat after the final bar. Multiply bars by beats per bar to get the beat count, then multiply by 60 and divide by the elapsed seconds. In 4/4, a bar takes 2 seconds at 120 BPM or 4 seconds at 60 BPM.</p>
+            <p>If you’re comparing your taps with a recording in Live, <a href="/ableton-auto-detect-bpm">check why ableton live’s tempo estimate differs from your taps</a>.</p>
             <p>Have a recording instead? <a href="/bpm-finder">Return to BPM Finder to estimate its tempo from the file</a>. Working in a DAW? <a href="/auto-detect-bpm-fl-studio">See how to detect BPM and check it against bars in FL Studio</a>.</p>
           </Section>
         </main>
