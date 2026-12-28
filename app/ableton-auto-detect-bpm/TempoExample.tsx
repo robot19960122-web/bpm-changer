@@ -66,6 +66,7 @@ export default function TempoExample() {
         )}
       </div>
       <p className={styles.hint}>This calculates BPM from your timing, not from an Ableton Live readout. <a href="#count-the-beats">See where to start and stop counting.</a></p>
+      <p>If you don’t have timing data, you can <a href="/bpm-calculator-by-tapping">tap along to check the original bpm</a>.</p>
     </div>
   );
 }
