@@ -60,6 +60,7 @@ export default function AbletonClipBpmGuide() {
             lead="Start with the source recording: a clip synced to your Set can play at a different tempo from the original file."
           />
           <Section id="find-original-sample" title="Find the original sample in Clip View">
+            <p>This guide is for clips already in your Set. If Live didn’t detect the tempo when you dragged in a new recording, <a href="/ableton-auto-detect-bpm">troubleshoot automatic BPM detection on import</a> instead.</p>
             <p>Double-click the audio clip in Session or Arrangement View to open Clip View. Right-click the waveform and choose <strong>Show in Browser</strong> to locate the sample Live is using. From the Browser, you can reveal the file in Finder or Explorer. If you froze, flattened, consolidated, or replaced the clip, the file Live points to may already be processed. For the original tempo, go back to the recording you imported.</p>
           </Section>
           <Section id="warp-and-tempo" title="Tell the clip estimate apart from the Set tempo">
