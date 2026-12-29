@@ -6,14 +6,19 @@
   "ctas": [],
   "sections": [
     {
+      "id": "analytics-choice",
+      "title": "Optional analytics",
+      "body": "If you allow analytics cookies, Google Analytics receives page visits, browser and device information and online identifiers to help us understand site use. We disable advertising features and set Google Analytics cookies (_ga and _ga_*) for up to 90 days. Your choice is stored locally until you change it or clear browser storage. You can decline or withdraw consent at any time in Cookie settings on the Cookies page. The tool works without optional cookies. We respect Do Not Track and Global Privacy Control."
+    },
+    {
       "id": "data-categories",
       "title": "Data Categories",
-      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: browser-local temporary recovery as described below; processor: the visitor's own browser; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted. Functional browser storage also holds daily tool usage and, when requested, temporary tool recovery and audio transfer between tools; see Retention below."
+      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: browser-local temporary recovery as described below; processor: the visitor's own browser; legal basis: contract). To learn which pages help visitors, our own reporting counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted. Functional browser storage also holds daily tool usage and, when requested, temporary tool recovery and audio transfer between tools; see Retention below."
     },
     {
       "id": "processors",
       "title": "Processors",
-      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings). No other party receives it. Google processes sign-in information for the Google login flow. Stripe hosts payment and billing management for paid plans; payment details are entered with Stripe."
+      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings). Google also processes optional page analytics if you agree. Google processes sign-in information for the Google login flow. Stripe hosts payment and billing management for paid plans; payment details are entered with Stripe."
     },
     {
       "id": "retention",
